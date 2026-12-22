@@ -1,7 +1,41 @@
-// Euro Truck Simulator 2. 12 buổi. Mọi câu đều tự viết, không trích từ game. Cấu trúc xem lessons.js.
+// Euro Truck Simulator 2. 14 buổi. Mọi câu đều tự viết, không trích từ game. Cấu trúc xem lessons.js.
 addGame({ id: "ets2", name: "Euro Truck Simulator 2", short: "Euro Truck 2", chapters: [
-  { t: "Nhận chuyến và giao hàng", n: 3 }, { t: "Trên đường", n: 4 }, { t: "Xe và công ty", n: 3 }, { t: "Chỉ đường và trò chuyện", n: 2 },
+  { t: "Chữ trên màn hình", n: 2 },   { t: "Nhận chuyến và giao hàng", n: 3 }, { t: "Trên đường", n: 4 }, { t: "Xe và công ty", n: 3 }, { t: "Chỉ đường và trò chuyện", n: 2 },
 ], lessons: [
+{ ui: 1, t: "Menu chính", w: [
+  ["quick job", "chuyến nhanh, lái xe của công ty", "A [quick job] is the easiest way to start.", "Chuyến nhanh là cách dễ nhất để bắt đầu."],
+  ["cargo market", "chợ hàng cho người có rơ-moóc riêng", "The [cargo market] needs your own trailer.", "Chợ hàng này đòi hỏi bạn có rơ-moóc riêng."],
+  ["garage", "ga-ra, bãi xe của công ty", "Buy a second [garage] when you can.", "Hãy mua ga-ra thứ hai khi có thể."],
+  ["recruitment agency", "trung tâm tuyển tài xế", "Look for drivers at the [recruitment agency].", "Tìm tài xế ở trung tâm tuyển dụng."],
+  ["truck dealer", "đại lý xe tải", "The nearest [truck dealer] is in Prague.", "Đại lý xe tải gần nhất ở Praha."],
+  ["route advisor", "bảng chỉ đường và thông tin chuyến", "The [route advisor] shows your arrival time.", "Bảng chỉ đường cho biết giờ bạn đến nơi."]],
+  kind: "Hướng dẫn cho tài xế mới", read: [
+  ["Start with a quick job: the company lends you a truck and pays for the fuel.", "Hãy bắt đầu bằng chuyến nhanh: công ty cho mượn xe và trả tiền nhiên liệu."],
+  ["Visit a truck dealer once you have saved enough money.", "Ghé đại lý xe khi đã dành dụm đủ tiền."],
+  ["The recruitment agency lets you hire drivers for your garage.", "Trung tâm tuyển dụng cho bạn thuê tài xế về ga-ra của mình."],
+  ["When you own a trailer, the cargo market opens up more jobs.", "Khi có rơ-moóc riêng, chợ hàng mở ra thêm nhiều chuyến."]],
+  q: [["Với quick job, xe là của ai?", ["Của công ty", "Của bạn", "Của ngân hàng"]],
+      ["Muốn dùng cargo market thì cần gì?", ["Rơ-moóc riêng", "Hai tài xế", "Một ga-ra lớn"]]],
+  tip: "lend: cho mượn. borrow: đi mượn. The company lends you a truck = You borrow a truck.",
+  quest: "Mở menu chính và đọc tên từng mục, đoán chức năng trước khi bấm vào." },
+
+{ ui: 1, t: "Kỹ năng và lỗi vi phạm", w: [
+  ["high-value cargo", "hàng giá trị cao", "[High-value cargo] pays more per kilometer.", "Hàng giá trị cao trả nhiều hơn trên mỗi cây số."],
+  ["hazardous", "nguy hiểm (hóa chất, chất cháy nổ)", "This truck is carrying [hazardous] goods.", "Xe này đang chở hàng nguy hiểm."],
+  ["just-in-time", "giao gấp, đúng sát giờ", "It's a [just-in-time] delivery, so don't stop.", "Đây là chuyến giao sát giờ, đừng dừng lại."],
+  ["offence", "lỗi vi phạm", "It's your first [offence], so the fine is small.", "Đây là lỗi đầu tiên của bạn nên tiền phạt nhỏ.", "Cách viết Anh-Anh; Anh-Mỹ viết offense."],
+  ["the wrong way", "ngược chiều; sai cách", "You're driving [the wrong way].", "Bạn đang đi ngược chiều."],
+  ["cruise control", "chế độ giữ tốc độ tự động", "Turn off [cruise control] in the rain.", "Tắt chế độ giữ tốc độ khi trời mưa."]],
+  kind: "Mẹo kiếm tiền", read: [
+  ["High-value cargo pays well, but every scratch costs you money.", "Hàng giá trị cao trả tốt, nhưng mỗi vết xước đều làm bạn mất tiền."],
+  ["Just-in-time deliveries leave no room for mistakes.", "Chuyến giao sát giờ không cho phép sai sót."],
+  ["Driving the wrong way or ignoring a red light is an offence.", "Đi ngược chiều hoặc vượt đèn đỏ là vi phạm."],
+  ["On long, empty roads, cruise control helps you avoid speeding fines.", "Trên đường dài và vắng, chế độ giữ tốc độ giúp bạn tránh bị phạt quá tốc độ."]],
+  q: [["Chở hàng giá trị cao cần chú ý gì?", ["Đừng làm trầy xước", "Đừng dừng xe", "Đừng bật đèn"]],
+      ["Cruise control giúp gì?", ["Tránh bị phạt tốc độ", "Giao hàng sớm hơn", "Phanh nhanh hơn"]]],
+  tip: "leave no room for + danh từ: không chừa chỗ cho. leave no room for mistakes = không được phép sai.",
+  quest: "Mở phần kỹ năng, đọc tên sáu kỹ năng và chọn một cái muốn nâng tiếp theo." },
+
 { t: "Chọn chuyến hàng", w: [
   ["freight", "hàng hóa vận chuyển", "The [freight] market has new offers.", "Thị trường hàng hóa có đơn chào mới."],
   ["haul", "chở (hàng nặng, đường dài)", "We're [hauling] steel to Germany.", "Chúng tôi đang chở thép sang Đức."],
@@ -32,7 +66,7 @@ addGame({ id: "ets2", name: "Euro Truck Simulator 2", short: "Euro Truck 2", cha
   ["Release the parking brake before you drive off.", "Nhả phanh tay trước khi chạy đi."],
   ["Remember that a heavy load needs more distance to stop.", "Nhớ rằng tải nặng cần quãng đường dài hơn để dừng."]],
   q: [["Phải làm gì trước khi chạy đi?", ["Nhả phanh tay", "Tháo rơ-moóc", "Tắt máy"]],
-      ["Chở nặng thì khác gì?", ["Cần quãng đường dài hơn để dừng", "Chạy nhanh hơn", "Dễ lùi hơn"]]],
+      ["Chở nặng thì khác gì?", ["Dừng lại lâu hơn", "Chạy nhanh hơn", "Dễ lùi hơn"]]],
   tip: "drive off: lái đi khỏi chỗ đang đứng. off thêm ý rời đi: take off, set off, run off.",
   quest: "Khi nối rơ-moóc, đọc to thông báo hiện trên màn hình và tìm nút được yêu cầu bấm." },
 
@@ -48,7 +82,7 @@ addGame({ id: "ets2", name: "Euro Truck Simulator 2", short: "Euro Truck 2", cha
   ["The yard is tight, so take your time and use your mirrors.", "Sân khá chật, nên cứ từ từ và dùng gương."],
   ["If you'd rather not reverse, you can skip it and leave the trailer at the entrance.", "Nếu không muốn lùi xe, anh có thể bỏ qua và để rơ-moóc ở lối vào."],
   ["Our team will unload everything in the morning.", "Đội của chúng tôi sẽ dỡ hết vào buổi sáng."]],
-  q: [["Không muốn lùi xe thì làm gì?", ["Để rơ-moóc ở lối vào", "Đợi đến sáng", "Gọi người lái thay"]],
+  q: [["Không muốn lùi xe thì làm gì?", ["Để rơ-moóc ở lối vào", "Đợi đến sáng hôm sau", "Gọi người khác lái thay"]],
       ["Vì sao phải từ từ?", ["Sân chật", "Trời tối", "Hàng nguy hiểm"]]],
   tip: "would rather not + động từ: không muốn lắm. take your time: cứ từ từ, không cần vội.",
   quest: "Khi giao hàng, đọc các lựa chọn đỗ xe và thử chọn cái khó hơn một bậc." },
@@ -65,7 +99,7 @@ addGame({ id: "ets2", name: "Euro Truck Simulator 2", short: "Euro Truck 2", cha
   ["At a roundabout, slow down and give way to traffic already inside.", "Đến vòng xuyến, hãy giảm tốc và nhường xe đã ở bên trong."],
   ["If you miss your exit, don't stop; take the next one.", "Nếu lỡ lối ra, đừng dừng lại; hãy đi lối tiếp theo."],
   ["When you merge, check your mirrors twice, because cars are easy to miss.", "Khi nhập làn, kiểm tra gương hai lần, vì rất dễ không thấy xe con."]],
-  q: [["Lỡ lối ra thì làm gì?", ["Đi lối tiếp theo", "Dừng lại rồi lùi", "Quay đầu ngay"]],
+  q: [["Lỡ lối ra thì làm gì?", ["Đi lối tiếp theo", "Dừng lại rồi lùi", "Quay đầu xe ngay"]],
       ["Khi nào nên rời làn phải?", ["Khi muốn vượt", "Khi đường vắng", "Khi trời mưa"]]],
   tip: "unless: trừ khi, bằng if not. Stay unless I call = cứ ở đó trừ khi tôi gọi.",
   quest: "Trên cao tốc, đọc tên thành phố và số lối ra trên ba biển báo liên tiếp." },
@@ -78,12 +112,12 @@ addGame({ id: "ets2", name: "Euro Truck Simulator 2", short: "Euro Truck 2", cha
   ["traffic light", "đèn giao thông", "Turn left at the [traffic light].", "Rẽ trái ở chỗ đèn giao thông."],
   ["be charged", "bị tính tiền", "You'll [be charged] for the damage.", "Bạn sẽ bị tính tiền cho phần hư hại.", "Charge còn có nghĩa là sạc pin."]],
   kind: "Thông báo phạt", read: [
-  ["You have been charged for speeding in a sixty zone.", "Bạn đã bị tính tiền phạt vì chạy quá tốc độ trong khu vực giới hạn sáu mươi."],
-  ["This is your second fine today.", "Đây là lần phạt thứ hai của bạn hôm nay."],
+  ["You have been fined for speeding in a sixty zone.", "Bạn bị phạt vì chạy quá tốc độ trong khu vực giới hạn sáu mươi."],
+  ["You will also be charged for the damage to the trailer.", "Bạn cũng sẽ bị tính tiền cho phần hư hại của rơ-moóc."],
   ["Remember that the speed limit for trucks is often lower than for cars.", "Nhớ rằng giới hạn tốc độ của xe tải thường thấp hơn xe con."],
   ["Driving without headlights at night also results in a fine.", "Lái xe không bật đèn pha ban đêm cũng bị phạt."]],
   q: [["Lần này bị phạt vì lỗi gì?", ["Chạy quá tốc độ", "Không bật đèn", "Vượt đèn đỏ"]],
-      ["Giới hạn tốc độ của xe tải thế nào?", ["Thường thấp hơn xe con", "Cao hơn xe con", "Luôn là sáu mươi"]]],
+      ["Giới hạn tốc độ của xe tải thế nào?", ["Thường thấp hơn xe con", "Thường cao hơn xe con", "Lúc nào cũng là sáu mươi"]]],
   tip: "result in: dẫn đến (kết quả). result from thì ngược lại: do cái gì gây ra.",
   quest: "Nếu bị phạt, đọc lý do trước khi thông báo biến mất. Không bị phạt càng tốt." },
 
@@ -93,14 +127,14 @@ addGame({ id: "ets2", name: "Euro Truck Simulator 2", short: "Euro Truck 2", cha
   ["rest stop", "trạm nghỉ", "There's a [rest stop] after the bridge.", "Có một trạm nghỉ sau cây cầu."],
   ["drowsy", "buồn ngủ", "Never drive when you feel [drowsy].", "Đừng bao giờ lái khi thấy buồn ngủ."],
   ["pull over", "tấp vào lề", "[Pull over] if you need a break.", "Tấp vào lề nếu cần nghỉ."],
-  ["last", "kéo dài, đủ dùng", "This tank will [last] until Paris.", "Bình này đủ dùng đến Paris.", "Ở đây last là động từ, không phải cuối cùng."]],
+  ["last", "kéo dài, đủ dùng", "This tank will [last] until we reach Paris.", "Bình này đủ dùng đến khi tới Paris.", "Ở đây last là động từ, không phải cuối cùng."]],
   kind: "Mẹo lái đường dài", read: [
   ["Plan your rest stops before a long trip.", "Lên kế hoạch các trạm nghỉ trước chuyến đi dài."],
   ["If you feel drowsy, pull over and sleep for a few hours.", "Nếu thấy buồn ngủ, hãy tấp vào lề và ngủ vài tiếng."],
   ["Driving at a constant speed lowers your fuel consumption.", "Chạy tốc độ đều làm giảm mức tiêu thụ nhiên liệu."],
   ["Refuel when the tank is a quarter full, because it may not last until the next station.", "Hãy đổ nhiên liệu khi bình còn một phần tư, vì có thể không đủ đến trạm kế tiếp."]],
   q: [["Làm sao để đỡ tốn nhiên liệu?", ["Chạy tốc độ đều", "Chạy thật nhanh", "Đổ đầy bình"]],
-      ["Khi nào nên đổ nhiên liệu?", ["Khi còn một phần tư bình", "Khi đã cạn hẳn", "Trước mỗi trạm nghỉ"]]],
+      ["Khi nào nên đổ nhiên liệu?", ["Khi còn một phần tư bình", "Khi đèn báo cạn đã sáng", "Mỗi lần thấy trạm xăng"]]],
   tip: "a quarter full: đầy một phần tư. half full: còn nửa bình.",
   quest: "Nhìn bảng điều khiển, tìm mức nhiên liệu và thời gian còn lại trước khi phải nghỉ." },
 
@@ -116,8 +150,8 @@ addGame({ id: "ets2", name: "Euro Truck Simulator 2", short: "Euro Truck 2", cha
   ["A truck has broken down in the left lane and is waiting to be towed.", "Một xe tải chết máy ở làn trái và đang chờ được kéo đi."],
   ["Drivers heading south should follow the detour through the village.", "Tài xế đi về phía nam nên theo đường vòng qua ngôi làng."],
   ["If you're already running late, call your customer now.", "Nếu đang bị trễ, hãy gọi cho khách ngay."]],
-  q: [["Tài xế đi về phía nam nên làm gì?", ["Đi đường vòng qua làng", "Chờ ở làn trái", "Quay về phía bắc"]],
-      ["Chiếc xe tải ở làn trái bị sao?", ["Chết máy, đang chờ kéo", "Chạy quá chậm", "Bị cảnh sát dừng"]]],
+  q: [["Tài xế đi về phía nam nên làm gì?", ["Đi đường vòng qua làng", "Chờ ở làn trái cho thông", "Quay ngược về phía bắc"]],
+      ["Chiếc xe tải ở làn trái bị sao?", ["Chết máy, đang chờ kéo", "Chạy quá chậm, cản đường", "Bị cảnh sát dừng để phạt"]]],
   tip: "waiting to be towed: chờ được kéo. to be + V3 là dạng bị động sau to.",
   quest: "Gặp đoạn đường bị chặn, đọc biển báo và để ý GPS đổi lộ trình thế nào." },
 
@@ -133,8 +167,8 @@ addGame({ id: "ets2", name: "Euro Truck Simulator 2", short: "Euro Truck 2", cha
   ["The large cab is comfortable enough for week-long trips.", "Buồng lái rộng đủ thoải mái cho những chuyến kéo dài cả tuần."],
   ["With only two axles, it is not ideal for very heavy cargo.", "Chỉ có hai trục bánh nên xe không lý tưởng để chở hàng quá nặng."],
   ["For better performance in the mountains, consider a stronger engine.", "Để vận hành tốt hơn trên núi, hãy cân nhắc động cơ mạnh hơn."]],
-  q: [["Xe này không hợp để làm gì?", ["Chở hàng quá nặng", "Đi đường dài", "Ngủ lại trên xe"]],
-      ["Muốn chạy núi tốt hơn thì sao?", ["Đổi động cơ mạnh hơn", "Thêm giường ngủ", "Dùng bình nhỏ hơn"]]],
+  q: [["Xe này không hợp để làm gì?", ["Chở hàng quá nặng", "Đi những chuyến dài", "Ngủ lại trên xe"]],
+      ["Muốn chạy núi tốt hơn thì sao?", ["Đổi động cơ mạnh hơn", "Thêm một trục bánh nữa", "Đổi hộp số tự động"]]],
   tip: "comes with: đi kèm với. adj + enough for: đủ (thế nào) cho việc gì.",
   quest: "Vào đại lý xe, đọc thông số một chiếc và nói bằng tiếng Anh nó có bao nhiêu horsepower." },
 
@@ -167,8 +201,8 @@ addGame({ id: "ets2", name: "Euro Truck Simulator 2", short: "Euro Truck 2", cha
   ["Your profit has grown every week since you hired a second employee.", "Lợi nhuận của bạn tăng mỗi tuần kể từ khi thuê nhân viên thứ hai."],
   ["If you plan to expand, we can now offer you a larger loan.", "Nếu có kế hoạch mở rộng, giờ chúng tôi có thể cho bạn vay nhiều hơn."],
   ["Please note that daily payments will be higher.", "Xin lưu ý khoản trả hằng ngày sẽ cao hơn."]],
-  q: [["Từ khi nào lợi nhuận tăng?", ["Từ khi thuê nhân viên thứ hai", "Từ khi vay tiền", "Từ khi mua xe mới"]],
-      ["Vay nhiều hơn thì có điểm gì cần lưu ý?", ["Khoản trả hằng ngày cao hơn", "Phải trả trong một tuần", "Không được thuê thêm người"]]],
+  q: [["Từ khi nào lợi nhuận tăng?", ["Từ khi thuê người thứ hai", "Từ khi vay thêm ngân hàng", "Từ khi mở rộng sang nước khác"]],
+      ["Vay nhiều hơn thì có điểm gì cần lưu ý?", ["Mỗi ngày phải trả nhiều hơn", "Phải trả hết trong một tuần", "Không được thuê thêm người"]]],
   tip: "since + mốc thời gian: kể từ khi, đi với have/has + V3. Please note that: xin lưu ý rằng.",
   quest: "Mở màn hình công ty hoặc ngân hàng, tìm số tiền vay và khoản phải trả mỗi ngày." },
 
@@ -202,7 +236,7 @@ addGame({ id: "ets2", name: "Euro Truck Simulator 2", short: "Euro Truck 2", cha
   ["The best part isn't being behind the wheel; it's the people you meet when you take a break.", "Phần hay nhất không phải lúc ngồi sau tay lái, mà là những người bạn gặp khi nghỉ giải lao."],
   ["I still keep in touch with a driver who once shared his dinner with me in the snow.", "Tôi vẫn giữ liên lạc với một tài xế từng chia bữa tối với tôi giữa trời tuyết."],
   ["If you see me on the road, flash your lights and say hello.", "Nếu thấy tôi trên đường, hãy nháy đèn chào nhé."]],
-  q: [["Người viết thích nhất điều gì?", ["Những người gặp trên đường", "Cảm giác lái xe", "Phong cảnh tuyết"]],
+  q: [["Người viết thích nhất điều gì?", ["Những người gặp trên đường", "Cảm giác ngồi sau tay lái", "Phong cảnh khi có tuyết rơi"]],
       ["Giờ họ thấy thế nào về việc xa nhà?", ["Đã quen", "Đêm nào cũng nhớ", "Muốn bỏ nghề"]]],
   tip: "It isn't A; it's B: không phải A mà là B. Đây là cách nhấn mạnh rất hay gặp.",
   quest: "Lái một chuyến và tự kể bằng ba câu tiếng Anh: bạn chở gì, đi đâu, đường thế nào." },

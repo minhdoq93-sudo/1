@@ -1,28 +1,61 @@
-// Death Stranding: 20 buổi. Mọi câu ví dụ và bài đọc đều tự viết, không trích từ game.
+// Death Stranding: 22 buổi. Mọi câu ví dụ và bài đọc đều tự viết, không trích từ game.
 // w: [cụm tiếng Anh, nghĩa, câu ví dụ (cụm nằm trong [ ]), dịch câu, ghi chú (có thể bỏ)]
 // read: từng câu [tiếng Anh, tiếng Việt]; q: [câu hỏi, [đáp án đúng, sai, sai]]
-// Mỗi game gọi addGame một lần. Death Stranding phải đứng đầu: khóa tiến độ cũ (0, 1, 2…) dựa vào thứ tự đó.
-const GAMES = {}, LESSONS = [], ITEMS = {};
+// Mỗi game gọi addGame một lần. Khóa bài (k) và mã từ là thứ tiến độ người học dựa vào: đừng đổi thứ tự bài cũ hay sửa cụm tiếng Anh.
+const GAMES = {}, LES = {}, ITEMS = {};
+const wordId = (game, en) => (game === "ds" ? "" : game + "-") + en.toLowerCase().replace(/[^a-z]+/g, "-");
 function addGame({ id, name, short, chapters, lessons }) {
-  const first = id === "ds", idx = [];
-  lessons.forEach((l, n) => {
-    const i = LESSONS.push(l) - 1; idx.push(i);
-    Object.assign(l, { g: id, n, k: first ? String(n) : id + "-" + n });
-    l.w = l.w.map(([en, vi, s, sv, note]) => {
-      const w = (first ? "" : id + "-") + en.toLowerCase().replace(/[^a-z]+/g, "-");
-      return (ITEMS[w] = { id: w, en, vi, s, sv, note, l: i, g: id }).id;
-    });
+  const keys = []; let n = 0, u = 0;
+  lessons.forEach((l, i) => {
+    const k = l.ui ? id + "-ui" + u++ : id === "ds" ? String(n++) : id + "-" + n++;   // bài ui chèn vào không làm lệch khóa bài cũ
+    keys.push(k); LES[k] = Object.assign(l, { g: id, k, n: i + 1 });
+    l.w = l.w.map(([en, vi, s, sv, note]) => { const w = wordId(id, en); ITEMS[w] = { id: w, en, vi, s, sv, note, l: k, g: id }; return w; });
   });
-  GAMES[id] = { id, name, short, chapters, idx };
+  GAMES[id] = { id, name, short, chapters, keys };
 }
 
 addGame({ id: "ds", name: "Death Stranding", short: "Death Stranding", chapters: [
+  { t: "Chữ trên màn hình", n: 2 },
   { t: "Nhận và giao hàng", n: 4 },
   { t: "Đường đi và thời tiết", n: 4 },
   { t: "Trang bị và sửa chữa", n: 3 },
   { t: "Nguy hiểm", n: 4 },
   { t: "Hội thoại và email", n: 5 },
 ], lessons: [
+{ ui: 1, t: "Trạm máy và đơn hàng", w: [
+  ["cargo", "hàng hóa mang theo", "Open the [cargo] menu before you leave.", "Mở menu hàng hóa trước khi đi."],
+  ["standard order", "đơn hàng thường, làm thêm tùy thích", "[Standard orders] don't move the story forward.", "Đơn hàng thường không đẩy cốt truyện đi tiếp."],
+  ["premium delivery", "giao hàng nâng cao: khó hơn, thưởng nhiều hơn", "[Premium delivery] adds an extra challenge.", "Giao hàng nâng cao có thêm thử thách."],
+  ["condition", "tình trạng", "The [condition] of the cargo affects your score.", "Tình trạng hàng ảnh hưởng đến điểm của bạn.", "Nghĩa khác: điều kiện."],
+  ["load capacity", "sức mang tối đa", "Your [load capacity] is almost full.", "Sức mang của bạn gần đầy rồi."],
+  ["private room", "phòng riêng để nghỉ", "Rest in your [private room] to recover.", "Nghỉ trong phòng riêng để hồi phục."]],
+  kind: "Màn hình trạm máy", read: [
+  ["Standard orders are optional, but they earn you more likes.", "Đơn hàng thường không bắt buộc, nhưng giúp bạn có thêm lượt thích."],
+  ["Choose premium delivery if you want a harder job and a better reward.", "Chọn giao hàng nâng cao nếu muốn việc khó hơn và thưởng tốt hơn."],
+  ["Check the condition of your cargo before you confirm.", "Kiểm tra tình trạng hàng trước khi xác nhận."],
+  ["If your load capacity is full, store something in your private locker first.", "Nếu đã đầy sức mang, hãy cất bớt đồ vào tủ riêng trước."]],
+  q: [["Chọn premium delivery thì sao?", ["Khó hơn, thưởng nhiều hơn", "Dễ hơn, thưởng ít hơn", "Không được nhận thưởng"]],
+      ["Đơn hàng thường có bắt buộc không?", ["Không bắt buộc", "Bắt buộc phải làm hết", "Chỉ bắt buộc đơn đầu tiên"]]],
+  tip: "optional: không bắt buộc. Thấy chữ này là bạn được quyền bỏ qua.",
+  quest: "Đến một trạm máy, mở menu và đọc từng dòng trước khi chọn." },
+
+{ ui: 1, t: "Nút bấm khi di chuyển", w: [
+  ["scan", "quét", "[Scan] the area before you move.", "Quét khu vực trước khi di chuyển."],
+  ["keep your balance", "giữ thăng bằng", "It's hard to [keep your balance] on wet rocks.", "Thật khó giữ thăng bằng trên đá ướt."],
+  ["equip", "lấy ra dùng, trang bị", "[Equip] the rope and aim at the ground.", "Lấy dây ra và ngắm xuống đất."],
+  ["dismount", "xuống xe", "[Dismount] and walk the rest of the way.", "Xuống xe và đi bộ đoạn còn lại."],
+  ["reload", "nạp đạn", "[Reload] while you're behind cover.", "Nạp đạn khi đang nấp."],
+  ["adjust", "điều chỉnh", "[Adjust] the angle before you place it.", "Chỉnh góc trước khi đặt xuống."]],
+  kind: "Gợi ý điều khiển", read: [
+  ["Scan the ground ahead to see which areas are safe.", "Quét mặt đất phía trước để biết chỗ nào an toàn."],
+  ["Hold both buttons to keep your balance on rough ground.", "Giữ cả hai nút để giữ thăng bằng trên nền gồ ghề."],
+  ["Equip a ladder, then adjust its position before you place it.", "Lấy thang ra, rồi chỉnh vị trí trước khi đặt."],
+  ["Dismount before you enter a narrow path.", "Xuống xe trước khi vào lối hẹp."]],
+  q: [["Trước khi đặt thang nên làm gì?", ["Chỉnh vị trí", "Xuống xe", "Nạp đạn"]],
+      ["Khi nào nên xuống xe?", ["Trước lối đi hẹp", "Sau khi quét xong", "Khi mất thăng bằng"]]],
+  tip: "hold: giữ nút. press: bấm một cái. tap: bấm thật nhanh. Đọc nhầm ba từ này là làm mãi không được.",
+  quest: "Để ý góc màn hình khi di chuyển và đọc tên từng nút bấm hiện ra." },
+
 { t: "Đơn hàng đầu tiên", w: [
   ["take on", "nhận làm (một việc, một đơn hàng)", "You can [take on] more than one order at a time.", "Bạn có thể nhận nhiều đơn hàng cùng lúc."],
   ["recipient", "người nhận", "The [recipient] is waiting at the shelter.", "Người nhận đang đợi ở hầm trú."],
@@ -35,8 +68,8 @@ addGame({ id: "ds", name: "Death Stranding", short: "Death Stranding", chapters:
   ["I honestly didn't expect anyone to make it through that rain.", "Thật lòng tôi không ngờ có ai vượt qua được cơn mưa đó."],
   ["The medicine arrived in good condition, and my wife is already recovering.", "Thuốc đến nơi còn tốt, và vợ tôi đang hồi phục rồi."],
   ["Next time, you can drop off the cargo outside and get some rest.", "Lần sau anh cứ để hàng bên ngoài rồi nghỉ ngơi đi."]],
-  q: [["Vì sao người gửi ngạc nhiên?", ["Có người vượt được cơn mưa để giao hàng", "Thuốc bị hỏng trên đường", "Đơn hàng đến nhầm người"]],
-      ["Lần sau Sam có thể làm gì?", ["Để hàng ở bên ngoài rồi nghỉ", "Mang hàng vào tận trong nhà", "Từ chối đơn khẩn cấp"]]],
+  q: [["Vì sao người gửi ngạc nhiên?", ["Có người vượt được cơn mưa", "Thuốc bị hỏng trên đường", "Hàng đến nhầm người nhận"]],
+      ["Lần sau Sam có thể làm gì?", ["Để hàng ở ngoài rồi nghỉ", "Mang hàng vào tận trong nhà", "Từ chối các đơn khẩn cấp"]]],
   tip: "didn't expect anyone to + động từ: không ngờ có ai lại làm được việc đó.",
   quest: "Mở một đơn hàng ở trạm, đọc phần mô tả và tìm xem ai là người nhận." },
 
@@ -69,7 +102,7 @@ addGame({ id: "ds", name: "Death Stranding", short: "Death Stranding", chapters:
   ["It belonged to my father, so it means a lot to me.", "Nó từng là của cha tôi nên rất có ý nghĩa với tôi."],
   ["If you happen to come across it, please bring it back.", "Nếu tình cờ bắt gặp, xin hãy mang nó về."],
   ["I don't have much, but I'll give you some metal in return.", "Tôi không có nhiều, nhưng sẽ gửi lại anh ít kim loại."]],
-  q: [["Vì sao hộp dụng cụ quan trọng?", ["Nó từng là của cha người gửi", "Nó rất đắt tiền", "Nó cần cho đơn hàng sau"]],
+  q: [["Vì sao hộp dụng cụ quan trọng?", ["Nó từng là của người cha", "Nó rất đắt và khó mua lại", "Nó cần cho đơn hàng sau"]],
       ["Sam được nhận gì?", ["Kim loại", "Thuốc", "Một đôi giày"]]],
   tip: "happen to + động từ: tình cờ. If you happen to see it = nếu tình cờ thấy nó.",
   quest: "Nhặt một kiện hàng thất lạc và đọc xem nó thuộc về nơi nào." },
@@ -87,7 +120,7 @@ addGame({ id: "ds", name: "Death Stranding", short: "Death Stranding", chapters:
   ["As a reward, you now have access to new equipment.", "Phần thưởng là bạn được dùng trang bị mới."],
   ["The people here have come to rely on you, so keep it up.", "Người dân ở đây dần trông cậy vào bạn, hãy tiếp tục phát huy."]],
   q: [["Hàng đến nơi thế nào?", ["Nguyên vẹn và sớm", "Nguyên vẹn nhưng trễ", "Sớm nhưng hư hại"]],
-      ["Phần thưởng là gì?", ["Được dùng trang bị mới", "Được nghỉ một ngày", "Một chiếc xe"]]],
+      ["Phần thưởng là gì?", ["Được dùng trang bị mới", "Được nghỉ thêm một ngày", "Được tặng một chiếc xe"]]],
   tip: "have come to + động từ: dần dần trở nên. They have come to trust you = họ dần tin bạn.",
   quest: "Sau một lần giao hàng, đọc hết màn hình kết quả thay vì bấm bỏ qua." },
 
@@ -103,7 +136,7 @@ addGame({ id: "ds", name: "Death Stranding", short: "Death Stranding", chapters:
   ["You could climb down, but with that much weight you might slip.", "Anh có thể leo xuống, nhưng mang nặng thế thì dễ trượt."],
   ["It takes longer to go around, but it's the safer choice.", "Đi vòng thì lâu hơn, nhưng an toàn hơn."],
   ["Whatever you decide, watch your step.", "Dù anh quyết định thế nào, hãy đi cẩn thận."]],
-  q: [["Vì sao leo xuống lại nguy hiểm?", ["Đang mang quá nặng", "Trời sắp tối", "Có kẻ địch bên dưới"]],
+  q: [["Vì sao leo xuống lại nguy hiểm?", ["Đang mang quá nặng", "Trời sắp tối rồi", "Có kẻ địch bên dưới"]],
       ["Người nói cho rằng cách nào an toàn hơn?", ["Đi vòng", "Leo xuống", "Quay về"]]],
   tip: "Whatever you decide: dù bạn quyết định thế nào. Tương tự: whoever, wherever, whenever.",
   quest: "Quét địa hình trước một con dốc và tự tả bằng hai từ tiếng Anh vừa học." },
@@ -120,7 +153,7 @@ addGame({ id: "ds", name: "Death Stranding", short: "Death Stranding", chapters:
   ["Two porters were swept away here last month while looking for a shortcut.", "Tháng trước hai người giao hàng bị cuốn trôi ở đây khi tìm đường tắt."],
   ["The water is shallow about two hundred meters upstream.", "Nước nông ở khoảng hai trăm mét phía thượng nguồn."],
   ["Cross there, or wait until the water goes down.", "Hãy băng qua ở đó, hoặc đợi nước rút."]],
-  q: [["Nên băng qua ở đâu?", ["Khoảng 200 m phía thượng nguồn", "Ngay tại biển báo", "200 m phía hạ nguồn"]],
+  q: [["Nên băng qua ở đâu?", ["200 m phía thượng nguồn", "200 m phía hạ nguồn", "Ngay tại chỗ có biển báo"]],
       ["Hai người kia gặp nạn khi đang làm gì?", ["Tìm đường tắt", "Sửa cầu", "Giao hàng ban đêm"]]],
   tip: "were swept away: bị cuốn trôi. be + V3 là thể bị động, game dùng rất nhiều trong cảnh báo.",
   quest: "Khi qua sông, quét rồi đọc màu: tìm chỗ nào là shallow, chỗ nào là strong current." },
@@ -137,7 +170,7 @@ addGame({ id: "ds", name: "Death Stranding", short: "Death Stranding", chapters:
   ["Visibility will be poor, especially in the mountains.", "Tầm nhìn sẽ kém, nhất là trên núi."],
   ["If your cargo is exposed for too long, the containers will start to rust.", "Nếu hàng phơi mưa quá lâu, thùng chứa sẽ bắt đầu gỉ."],
   ["Take shelter where you can and move on once the rain lets up.", "Hãy trú ẩn khi có chỗ và đi tiếp khi mưa ngớt."]],
-  q: [["Chuyện gì xảy ra nếu hàng dính mưa lâu?", ["Thùng chứa bị gỉ", "Hàng nặng hơn", "Hàng bị cuốn trôi"]],
+  q: [["Chuyện gì xảy ra nếu hàng dính mưa lâu?", ["Thùng chứa bị gỉ", "Hàng nặng thêm", "Hàng bị cuốn trôi"]],
       ["Khi nào nên đi tiếp?", ["Khi mưa ngớt", "Ngay lập tức", "Sáng hôm sau"]]],
   tip: "once + mệnh đề: ngay khi, một khi. Move on once it's safe = đi tiếp khi đã an toàn.",
   quest: "Lần tới gặp mưa, để ý thùng hàng thay đổi thế nào và tìm chữ damage trên màn hình." },
@@ -154,8 +187,8 @@ addGame({ id: "ds", name: "Death Stranding", short: "Death Stranding", chapters:
   ["Head east along the valley and you'll reach a small shelter.", "Đi về hướng đông dọc thung lũng, anh sẽ đến một hầm trú nhỏ."],
   ["The man living there has been cut off from everyone for years.", "Người đàn ông sống ở đó đã bị cô lập khỏi mọi người nhiều năm."],
   ["He may not trust you at first, but there's no one else nearby who can help him.", "Ban đầu có thể ông ấy không tin anh, nhưng gần đó không còn ai khác giúp được ông."]],
-  q: [["Người ở hầm trú sống thế nào?", ["Bị cô lập nhiều năm", "Cùng một nhóm đông", "Mới chuyển đến"]],
-      ["Sam nên làm gì trước khi đi?", ["Đánh dấu lộ trình", "Gọi cho ông ấy", "Sửa xe"]]],
+  q: [["Người ở hầm trú sống thế nào?", ["Bị cô lập nhiều năm", "Sống cùng một nhóm đông", "Mới chuyển đến tuần trước"]],
+      ["Sam nên làm gì trước khi đi?", ["Đánh dấu lộ trình", "Gọi trước cho ông ấy", "Sửa lại chiếc xe"]]],
   tip: "has been cut off for years: hiện tại hoàn thành, việc bắt đầu từ trước và còn kéo dài đến giờ.",
   quest: "Đặt điểm đánh dấu trên bản đồ rồi tự nói lộ trình bằng câu Head + hướng." },
 
@@ -172,7 +205,7 @@ addGame({ id: "ds", name: "Death Stranding", short: "Death Stranding", chapters:
   ["If you exceed your weight limit, you will move slowly and lose your balance more often.", "Nếu vượt giới hạn trọng lượng, bạn sẽ đi chậm và mất thăng bằng thường xuyên hơn."],
   ["Leave behind any gear you don't need.", "Bỏ lại những trang bị không cần."]],
   q: [["Khi nào giày nhanh hỏng hơn?", ["Khi đi trên đá", "Khi trời mưa", "Khi đi đêm"]],
-      ["Mang quá nặng thì sao?", ["Đi chậm và dễ mất thăng bằng", "Giày hỏng ngay", "Không mở được bản đồ"]]],
+      ["Mang quá nặng thì sao?", ["Đi chậm, dễ mất thăng bằng", "Giày hỏng ngay lập tức", "Không mở được bản đồ"]]],
   tip: "as you walk: trong lúc bạn đi. as ở đây nghĩa là khi, đồng thời với.",
   quest: "Mở menu trang bị, tìm mục độ bền của giày và đọc tên tiếng Anh của nó." },
 
@@ -189,7 +222,7 @@ addGame({ id: "ds", name: "Death Stranding", short: "Death Stranding", chapters:
   ["Once it's complete, everyone will be able to use it.", "Khi hoàn thành, mọi người đều dùng được."],
   ["You can also set up a generator nearby so vehicles don't lose power.", "Bạn cũng có thể dựng máy phát điện gần đó để xe không hết điện."]],
   q: [["Vì sao đường chưa xong?", ["Hết vật liệu", "Bị kẻ địch phá", "Không có thợ"]],
-      ["Máy phát điện để làm gì?", ["Để xe không hết điện", "Để thắp sáng đường", "Để xua kẻ địch"]]],
+      ["Máy phát điện để làm gì?", ["Để xe không hết điện", "Để thắp sáng con đường", "Để máy làm việc nhanh hơn"]]],
   tip: "so (that) + mệnh đề: để cho. Set it up here so others can use it = dựng ở đây để người khác dùng.",
   quest: "Tìm một công trình của người chơi khác và đọc bảng vật liệu cần để nâng cấp." },
 
@@ -205,8 +238,8 @@ addGame({ id: "ds", name: "Death Stranding", short: "Death Stranding", chapters:
   ["Use the spray early, since it can't fix a container that is beyond repair.", "Hãy xịt sớm, vì nó không cứu được thùng đã hỏng hẳn."],
   ["If your exoskeleton is low on power, stand near a generator to recharge it.", "Nếu khung trợ lực sắp hết điện, hãy đứng gần máy phát để sạc lại."],
   ["Resting indoors also prevents your gear from getting wet.", "Nghỉ trong nhà cũng giúp đồ của bạn khỏi ướt."]],
-  q: [["Vì sao nên xịt sớm?", ["Thùng hỏng hẳn thì không cứu được", "Bình xịt nhanh hết hạn", "Trời mưa thì không xịt được"]],
-      ["Sạc khung trợ lực bằng cách nào?", ["Đứng gần máy phát điện", "Đi bộ thật nhanh", "Thay giày mới"]]],
+  q: [["Vì sao nên xịt sớm?", ["Thùng hỏng hẳn thì hết cứu", "Bình xịt nhanh hết hạn", "Trời mưa thì không xịt được"]],
+      ["Sạc khung trợ lực bằng cách nào?", ["Đứng gần máy phát điện", "Đi bộ thật nhanh một lúc", "Thay một đôi giày mới"]]],
   tip: "prevent A from + V-ing: ngăn A khỏi việc gì.",
   quest: "Kiểm tra tình trạng thùng hàng sau một chuyến mưa và quyết định có cần repair không." },
 
@@ -223,7 +256,7 @@ addGame({ id: "ds", name: "Death Stranding", short: "Death Stranding", chapters:
   ["We'll lose contact soon, so you'll be on your own for a while.", "Chúng ta sắp mất liên lạc, nên anh sẽ phải tự lo một lúc."],
   ["Don't put yourself at risk just to save time.", "Đừng tự đưa mình vào nguy hiểm chỉ để tiết kiệm thời gian."]],
   q: [["Vì sao Sam phải tự lo?", ["Sắp mất liên lạc", "Đồng đội bỏ đi", "Pin đã hết"]],
-      ["Lời khuyên về thung lũng?", ["Tránh, dù là đường ngắn nhất", "Đi nhanh qua đó", "Đợi trong đó"]]],
+      ["Lời khuyên về thung lũng?", ["Tránh, dù đường đó ngắn", "Đi thật nhanh qua đó", "Ẩn nấp ở đó chờ liên lạc"]]],
   tip: "even if: ngay cả khi, dù cho. Khác với if (nếu) ở chỗ kết quả vẫn không đổi.",
   quest: "Khi radio kêu, thử nghe trước rồi mới đọc phụ đề để kiểm tra lại." },
 
@@ -239,8 +272,8 @@ addGame({ id: "ds", name: "Death Stranding", short: "Death Stranding", chapters:
   ["When the scanner spins fast, stop and stay still.", "Khi máy quét quay nhanh, hãy dừng lại và đứng yên."],
   ["Hold your breath, crouch, and sneak past them.", "Nín thở, cúi người và lẻn qua chúng."],
   ["If you get caught, drop what you're carrying and run.", "Nếu bị tóm, hãy bỏ đồ đang mang và chạy."]],
-  q: [["Máy quét quay nhanh thì làm gì?", ["Dừng và đứng yên", "Chạy ngay", "Bật đèn"]],
-      ["Nếu bị tóm thì sao?", ["Bỏ đồ và chạy", "Nín thở tiếp", "Gọi trợ giúp"]]],
+  q: [["Máy quét quay nhanh thì làm gì?", ["Dừng và đứng yên", "Chạy ngay lập tức", "Bật đèn lên soi"]],
+      ["Nếu bị tóm thì sao?", ["Bỏ đồ và chạy", "Nín thở lâu hơn", "Gọi radio cầu cứu"]]],
   tip: "what you're carrying: thứ bạn đang mang. what ở đây không phải câu hỏi mà nghĩa là cái mà.",
   quest: "Vào vùng BT và tự nhắc bằng tiếng Anh: stop, stay still, hold your breath." },
 
@@ -256,8 +289,8 @@ addGame({ id: "ds", name: "Death Stranding", short: "Death Stranding", chapters:
   ["They won't give up easily once they spot you.", "Một khi thấy anh, chúng sẽ không dễ bỏ cuộc."],
   ["Knock them out if you have to, but only use non-lethal weapons.", "Nếu buộc phải làm thì đánh chúng bất tỉnh, nhưng chỉ dùng vũ khí không gây chết người."],
   ["If they steal your cargo, you can usually find it in their camp.", "Nếu chúng cướp hàng, thường anh sẽ tìm lại được trong trại của chúng."]],
-  q: [["Hàng bị cướp thường ở đâu?", ["Trong trại của chúng", "Ngoài bờ sông", "Mất luôn"]],
-      ["Loại vũ khí nên dùng?", ["Không gây chết người", "Bất kỳ loại nào", "Không được dùng gì"]]],
+  q: [["Hàng bị cướp thường ở đâu?", ["Trong trại của chúng", "Ở chỗ bạn bị cướp", "Không tìm lại được nữa"]],
+      ["Loại vũ khí nên dùng?", ["Không gây chết người", "Loại nào mạnh nhất cũng được", "Không được dùng vũ khí"]]],
   tip: "be about to + động từ: sắp sửa. He's about to leave = anh ấy sắp đi.",
   quest: "Quan sát một khu trại từ xa và tìm lối đi mà chúng không spot được bạn." },
 
@@ -286,12 +319,12 @@ addGame({ id: "ds", name: "Death Stranding", short: "Death Stranding", chapters:
   ["turn out", "hóa ra", "It [turned out] to be a trap.", "Hóa ra đó là một cái bẫy."],
   ["bring back", "mang về, gợi lại", "This song [brings back] memories.", "Bài hát này gợi lại kỷ niệm."]],
   kind: "Hội thoại radio", read: [
-  ["We still haven't figured out what caused the blackout.", "Chúng tôi vẫn chưa tìm ra điều gì gây mất điện."],
+  ["It took us hours to figure out what caused the blackout.", "Chúng tôi mất hàng giờ mới tìm ra điều gì gây mất điện."],
   ["It turned out the old generator had been broken for weeks.", "Hóa ra máy phát cũ đã hỏng nhiều tuần rồi."],
-  ["Hang in there a little longer, and don't give up on us.", "Cố thêm chút nữa, và đừng từ bỏ chúng tôi."],
-  ["I knew I could count on you.", "Tôi biết là tin được anh mà."]],
-  q: [["Máy phát cũ bị gì?", ["Đã hỏng nhiều tuần", "Mới bị trộm", "Vừa được sửa"]],
-      ["Người nói đã biết nguyên nhân mất điện chưa?", ["Chưa biết chắc", "Đã biết rõ", "Không quan tâm"]]],
+  ["Could you bring back a new part from the city?", "Anh mang một linh kiện mới từ thành phố về được không?"],
+  ["We'll hang in there until then. I know we can count on you.", "Chúng tôi sẽ cố trụ đến lúc đó. Tôi biết là tin được anh."]],
+  q: [["Máy phát cũ bị gì?", ["Đã hỏng nhiều tuần", "Mới bị trộm hôm qua", "Vừa được sửa xong"]],
+      ["Họ nhờ Sam làm gì?", ["Mang linh kiện mới về", "Sửa máy phát cũ", "Ở lại cùng họ"]]],
   tip: "Cụm động từ khó đoán từ từng chữ. Hãy nhớ cả cụm như một từ duy nhất.",
   quest: "Trong một đoạn cắt cảnh, bắt được ít nhất một cụm động từ và ghi vào Sổ tay." },
 
@@ -307,7 +340,7 @@ addGame({ id: "ds", name: "Death Stranding", short: "Death Stranding", chapters:
   ["After my brother left, I stopped trusting people.", "Sau khi em trai tôi bỏ đi, tôi thôi tin người khác."],
   ["It got lonely, though I never admitted it.", "Cô đơn lắm, dù tôi chưa bao giờ thừa nhận."],
   ["Seeing you at my door every week made me regret shutting everyone out.", "Thấy anh trước cửa mỗi tuần khiến tôi hối tiếc vì đã khép lòng với mọi người."]],
-  q: [["Suy nghĩ của người gửi thay đổi thế nào?", ["Từ muốn ở một mình đến hối tiếc vì điều đó", "Từ tin người đến không tin ai", "Không thay đổi"]],
+  q: [["Suy nghĩ của người gửi thay đổi thế nào?", ["Từng muốn ở một mình, nay hối tiếc", "Từng ghét Sam, nay muốn đi theo", "Từng cô đơn, nay thích ở một mình"]],
       ["Vì sao họ mất niềm tin?", ["Em trai bỏ đi", "Bị cướp hàng", "Thành phố sụp đổ"]]],
   tip: "used to + động từ: đã từng, nay không còn. Đừng nhầm với be used to + V-ing: đã quen với.",
   quest: "Đọc một email trong game và tìm câu nào cho biết người viết đang vui hay buồn." },
@@ -324,8 +357,8 @@ addGame({ id: "ds", name: "Death Stranding", short: "Death Stranding", chapters:
   ["As far as I know, nobody has seen him since the storm.", "Theo tôi biết, không ai thấy ông ấy từ sau cơn bão."],
   ["I should have come sooner.", "Đáng lẽ tôi nên đến sớm hơn."],
   ["I left some food on the table in case he comes back.", "Tôi để ít đồ ăn trên bàn phòng khi ông ấy quay lại."]],
-  q: [["Người viết có chắc ông ấy rời đi vội không?", ["Đoán, dựa vào cánh cửa mở", "Chắc chắn vì đã nhìn thấy", "Hoàn toàn không biết gì"]],
-      ["Vì sao để lại đồ ăn?", ["Phòng khi ông ấy quay lại", "Vì mang quá nặng", "Để đổi lấy thuốc"]]],
+  q: [["Người viết có chắc ông ấy rời đi vội không?", ["Đoán vậy vì thấy cửa mở", "Chắc chắn vì đã nhìn thấy", "Nghe người khác kể lại"]],
+      ["Vì sao để lại đồ ăn?", ["Phòng khi ông ấy quay lại", "Vì mang theo thì quá nặng", "Để đổi lấy thuốc cho người khác"]]],
   tip: "should have + V3: tiếc việc đã không làm. must have + V3: đoán khá chắc việc đã xảy ra.",
   quest: "Nghe hội thoại và đếm xem có bao nhiêu lần bạn bắt được might, must hoặc should." },
 
@@ -341,8 +374,8 @@ addGame({ id: "ds", name: "Death Stranding", short: "Death Stranding", chapters:
   ["Living in an isolated shelter felt safe, but it wasn't really living.", "Sống trong hầm trú biệt lập thì thấy an toàn, nhưng đó không thật sự là sống."],
   ["You brought us together with people we had never met.", "Anh đã gắn kết chúng tôi với những người chưa từng gặp."],
   ["It may take years to rebuild, but you've already made a difference.", "Có thể mất nhiều năm để xây dựng lại, nhưng anh đã tạo ra thay đổi rồi."]],
-  q: [["Họ quyết định điều gì?", ["Tham gia mạng lưới", "Rời khỏi hầm trú", "Ngừng nhận hàng"]],
-      ["Họ nghĩ gì về cuộc sống cũ?", ["An toàn nhưng không thật sự là sống", "Vui và đầy đủ", "Nguy hiểm mỗi ngày"]]],
+  q: [["Họ quyết định điều gì?", ["Tham gia mạng lưới", "Rời khỏi hầm trú", "Ngừng nhận thêm hàng"]],
+      ["Họ nghĩ gì về cuộc sống cũ?", ["An toàn nhưng không phải sống", "Vui vẻ và đầy đủ mọi thứ", "Nguy hiểm từng ngày"]]],
   tip: "after all: rốt cuộc, sau tất cả (thường ngược với dự định ban đầu). look forward to đi với danh từ hoặc V-ing.",
   quest: "Đọc email của một người vừa tham gia mạng lưới và tìm lý do họ đồng ý." },
 
@@ -359,7 +392,7 @@ addGame({ id: "ds", name: "Death Stranding", short: "Death Stranding", chapters:
   ["He went through more than he ever told us, and he ended up losing a leg.", "Ông đã trải qua nhiều hơn những gì từng kể, và rốt cuộc mất một chân."],
   ["When I asked if it was worth it, he just handed me his old map.", "Khi tôi hỏi có đáng không, ông chỉ đưa tôi tấm bản đồ cũ."],
   ["That map has been passed down to my daughter now.", "Giờ tấm bản đồ ấy đã được truyền lại cho con gái tôi."]],
-  q: [["Người ông trả lời câu hỏi có đáng không thế nào?", ["Đưa tấm bản đồ cũ, không nói gì", "Nói rằng không đáng", "Khóc và bỏ đi"]],
+  q: [["Người ông trả lời câu hỏi có đáng không thế nào?", ["Chỉ đưa tấm bản đồ cũ", "Nói rằng không đáng", "Kể lại cả câu chuyện"]],
       ["Điều gì xảy ra với người ông?", ["Mất một chân", "Bị lạc nhiều năm", "Trở thành thị trưởng"]]],
   tip: "Bạn vừa đọc một đoạn dài bằng phần Interviews trong game. Từ giờ hãy đọc cả đoạn trước, tra từ sau.",
   quest: "Chọn một bài Interview trong game, đọc hết một lượt không tra từ, rồi kể lại ý chính bằng tiếng Việt." },
