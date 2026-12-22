@@ -1,15 +1,28 @@
-// Nội dung 20 buổi học. Mọi câu ví dụ và bài đọc đều tự viết, không trích từ game.
+// Death Stranding: 20 buổi. Mọi câu ví dụ và bài đọc đều tự viết, không trích từ game.
 // w: [cụm tiếng Anh, nghĩa, câu ví dụ (cụm nằm trong [ ]), dịch câu, ghi chú (có thể bỏ)]
 // read: từng câu [tiếng Anh, tiếng Việt]; q: [câu hỏi, [đáp án đúng, sai, sai]]
-const CHAPTERS = [
+// Mỗi game gọi addGame một lần. Death Stranding phải đứng đầu: khóa tiến độ cũ (0, 1, 2…) dựa vào thứ tự đó.
+const GAMES = {}, LESSONS = [], ITEMS = {};
+function addGame({ id, name, short, chapters, lessons }) {
+  const first = id === "ds", idx = [];
+  lessons.forEach((l, n) => {
+    const i = LESSONS.push(l) - 1; idx.push(i);
+    Object.assign(l, { g: id, n, k: first ? String(n) : id + "-" + n });
+    l.w = l.w.map(([en, vi, s, sv, note]) => {
+      const w = (first ? "" : id + "-") + en.toLowerCase().replace(/[^a-z]+/g, "-");
+      return (ITEMS[w] = { id: w, en, vi, s, sv, note, l: i, g: id }).id;
+    });
+  });
+  GAMES[id] = { id, name, short, chapters, idx };
+}
+
+addGame({ id: "ds", name: "Death Stranding", short: "Death Stranding", chapters: [
   { t: "Nhận và giao hàng", n: 4 },
   { t: "Đường đi và thời tiết", n: 4 },
   { t: "Trang bị và sửa chữa", n: 3 },
   { t: "Nguy hiểm", n: 4 },
   { t: "Hội thoại và email", n: 5 },
-];
-
-const LESSONS = [
+], lessons: [
 { t: "Đơn hàng đầu tiên", w: [
   ["take on", "nhận làm (một việc, một đơn hàng)", "You can [take on] more than one order at a time.", "Bạn có thể nhận nhiều đơn hàng cùng lúc."],
   ["recipient", "người nhận", "The [recipient] is waiting at the shelter.", "Người nhận đang đợi ở hầm trú."],
@@ -350,10 +363,4 @@ const LESSONS = [
       ["Điều gì xảy ra với người ông?", ["Mất một chân", "Bị lạc nhiều năm", "Trở thành thị trưởng"]]],
   tip: "Bạn vừa đọc một đoạn dài bằng phần Interviews trong game. Từ giờ hãy đọc cả đoạn trước, tra từ sau.",
   quest: "Chọn một bài Interview trong game, đọc hết một lượt không tra từ, rồi kể lại ý chính bằng tiếng Việt." },
-];
-
-const ITEMS = {};
-LESSONS.forEach((l, i) => l.w = l.w.map(([en, vi, s, sv, note]) => {
-  const id = en.toLowerCase().replace(/[^a-z]+/g, "-");
-  return (ITEMS[id] = { id, en, vi, s, sv, note, l: i }).id;
-}));
+] });

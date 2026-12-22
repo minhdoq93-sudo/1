@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Porter English</title>
-<meta name="claude:search" content="Porter English is a phone app in Vietnamese for learning the English used in Death Stranding, about 15 minutes a day. Each session has spaced review, six new phrases, listening, gap filling, a short email or radio text and a task to try in the game. It also has a searchable phrase list and a notebook that explains sentences or screenshots. Moss-green hills with a porter walking a route show progress. Like Duolingo or Anki flashcards for one game.">
+<meta name="claude:search" content="Porter English is an app in Vietnamese for learning the English used in Death Stranding, theHunter: Call of the Wild and Euro Truck Simulator 2, about 15 minutes a day. Pick a game, then review, learn six phrases, listen, fill gaps, read a short text and try a task in the game. It has a phrase list and a notebook that explains sentences or screenshots. A porter, hunter or truck moves along a landscape as lessons are done. Like Duolingo or Anki for gamers.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -104,6 +104,12 @@ nav [aria-current=page]{color:var(--act)}
 #toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;background:var(--ink);color:var(--bg);border-radius:12px;padding:4px 16px;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100vw - 32px);font-size:15px;min-height:44px}
 #toast button{font-weight:600;text-decoration:underline;color:inherit}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;transform:none}#toast{transform:translateX(-50%)}}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.games button{border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:8px 4px;font-weight:600;font-size:14px;line-height:1.3}
+.games small{display:block;font-weight:400;font-size:13px;opacity:.8}
+.games [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sc-hunter{--sky1:light-dark(#efd3a0,#1a2733);--sky2:light-dark(#f8ead0,#5c5344);--sun:light-dark(#fff6df,#d9c79a);--m1:light-dark(#b9b394,#33454a);--m2:light-dark(#7f9480,#273a3a);--m3:light-dark(#46685a,#1b2c2b);--h1:light-dark(#9a8a3f,#4d4a24);--h2:light-dark(#59601f,#2a3016);--rock:light-dark(#26382f,#0c1512);--suit:light-dark(#3a2a1f,#0b0d0c);--water:light-dark(#dfe6dc,#6d7468);--box:light-dark(#fbf6e6,#d8d1bb)}
+.sc-ets2{--sky1:light-dark(#9fc9e2,#151d30);--sky2:light-dark(#e3f0f3,#46506b);--m1:light-dark(#a9c0c6,#2b364c);--m2:light-dark(#8fae8a,#253442);--h1:light-dark(#7f9f56,#2b3d31);--h2:light-dark(#5f8040,#1f2d22);--field:light-dark(#e6cf5a,#5a5633);--roof:light-dark(#b0492f,#5e3026);--tar:light-dark(#4a5055,#20252b);--sign:#1c4f9c;--suit:light-dark(#2b3135,#0b0d10);--box:light-dark(#f7f8f5,#cfd4d8);--glass:light-dark(#22323c,#8fb0c4)}
 </style>
 </head>
 <body>
@@ -115,6 +121,8 @@ nav [aria-current=page]{color:var(--act)}
 </div></nav>
 <div id="toast" role="status" hidden></div>
 <script src="lessons.js"></script>
+<script src="lessons-hunter.js"></script>
+<script src="lessons-ets2.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
