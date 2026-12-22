@@ -16,6 +16,16 @@ Mở `index.html` bằng trình duyệt có WebGL (cần mạng để tải thre
 
 Trên điện thoại có cần điều khiển và nút bấm trên màn hình.
 
+## Bản cài cho Windows
+
+Thư mục `desktop/` đóng gói game thành ứng dụng Windows 64-bit chạy không cần mạng (F11 để bật toàn màn hình).
+
+```bash
+cd desktop && npm install && npm run dist
+```
+
+Bộ cài nằm ở `desktop/dist/`. Đóng gói trên Linux cần Wine bản 32-bit và 64-bit, trên Windows thì không. Bộ cài chưa có chữ ký số.
+
 ## Mã nguồn
 
 - `js/data.js`: bản làng, loại hàng, cốt truyện, giá nâng cấp. Sửa ở đây để thêm chuyến hàng.

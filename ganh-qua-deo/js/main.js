@@ -131,7 +131,8 @@ async function boot(hot) {
   Object.assign(P, TITLE); P.y = heightRaw(P.x, P.z); Inp.yaw = P.yaw; G.hour = 6.75; G.cargo = ['nep', 'gom', 'den', 'vai'].map((t, i) => ({ type: t, side: i % 2, cond: 100, lost: false })); refreshCargoMesh();
   $('load').hidden = true; $('start').hidden = false; if (sv) { $('bGo').textContent = 'Đi tiếp'; $('bNew').hidden = false; }
   const go = d => { Snd.start(); document.body.classList.remove('title'); G.cargo = []; Object.assign(G, fresh(), { busy: true }); G.started = true; if (d) applySave(d); else { try { localStorage.removeItem(KEY); } catch (_) { /* bỏ qua */ } placeAt(VBY.ben); P.z += 7; Inp.yaw = P.yaw = Math.PI; setTarget(); } G.busy = false; grass.px = null; updateCam(.016, true); if (!d) UI.toast(UI.touch ? 'Dùng cần trái để đi tới gặp bà Lụa.' : 'Dùng W A S D đi tới gặp bà Lụa. Bấm vào màn hình để nhìn bằng chuột.', 8000); };
-  $('bGo').onclick = () => go(sv); $('bNew').onclick = () => go(null); $('bHelp').onclick = () => UI.help();
+  $('bGo').onclick = () => go(sv); $('bNew').onclick = () => go(null); $('bHelp').onclick = () => UI.help(); if (window.desktop) { const q = document.createElement('button'); q.textContent = 'Thoát'; q.onclick = () => window.desktop.quit(); $('start').append(q); }
+  addEventListener('pagehide', save);
   document.addEventListener('visibilitychange', () => { if (document.hidden) { save(); Snd.ctx && Snd.ctx.suspend(); } else Snd.ctx && Snd.ctx.resume(); });
   window.claude?.hot?.snapshot?.(() => G.started && !G.cut ? snapshot() : sv || {}); requestAnimationFrame(loop);
 }

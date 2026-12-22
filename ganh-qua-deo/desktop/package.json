@@ -1,0 +1,40 @@
+{
+  "name": "ganh-qua-deo",
+  "productName": "Ganh Qua Deo",
+  "version": "1.0.0",
+  "description": "Gánh Qua Đèo, game 3D vượt đèo giao hàng Tết",
+  "author": "Ganh Qua Deo",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "prepare-app": "node prepare.js",
+    "start": "node prepare.js && electron .",
+    "dist": "node prepare.js && electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "@fontsource/be-vietnam-pro": "5.3.1",
+    "@fontsource/phudu": "5.3.1",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "three": "0.128.0"
+  },
+  "build": {
+    "appId": "vn.ganhquadeo.game",
+    "files": ["main.js", "preload.js", "app/**/*", "!node_modules/**/*"],
+    "electronLanguages": ["vi", "en-US"],
+    "compression": "maximum",
+    "directories": { "output": "dist", "buildResources": "." },
+    "win": { "icon": "icon.png", "target": "nsis" },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Gánh Qua Đèo",
+      "uninstallDisplayName": "Gánh Qua Đèo",
+      "installerLanguages": ["vi_VN", "en_US"],
+      "artifactName": "GanhQuaDeo-Setup-${version}.exe"
+    }
+  }
+}
