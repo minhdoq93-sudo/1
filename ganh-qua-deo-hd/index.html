@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Gánh Qua Đèo HD</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<link rel="stylesheet" href="vendor/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="title">
+<canvas id="gl" aria-label="Khung cảnh trò chơi"></canvas>
+
+<div id="hud">
+  <section id="goal"><b id="goalT"></b><span id="goalD"></span></section>
+  <nav id="top">
+    <span id="clock"></span>
+    <button id="bBuild" aria-label="Dựng công trình"></button><button id="bMap" aria-label="Bản đồ"></button><button id="bMenu" aria-label="Tạm dừng"></button>
+  </nav>
+  <div id="marks"></div>
+  <div id="alert" role="status"></div>
+  <div id="toast" role="status"></div>
+  <button id="act"></button>
+  <div id="gauge">
+    <svg viewBox="0 0 220 84" aria-hidden="true">
+      <path d="M22 62 A 100 100 0 0 1 198 62" class="arc"/><path d="M22 62 A 100 100 0 0 1 46 38" class="arc hot"/><path d="M174 38 A 100 100 0 0 1 198 62" class="arc hot"/>
+      <g id="gPole"><path d="M36 34 Q110 20 184 34" class="pole"/><path d="M36 34 l-13 20 h26z M184 34 l-13 20 h26z" class="rope"/><path d="M21 54 h30 l-4 14 h-22z" class="bask" id="gL"/><path d="M169 54 h30 l-4 14 h-22z" class="bask" id="gR"/></g>
+      <circle cx="110" cy="30" r="5" class="dot"/>
+    </svg>
+    <div id="stam"><i></i></div>
+    <p><span id="kg"></span><span id="cond"></span><span id="tre"></span></p>
+  </div>
+  <div id="touch">
+    <div id="stick"><i></i></div>
+    <div id="pad"><button data-k="jump">Nhảy</button><button data-k="run">Chạy</button><button data-k="crouch">Khom</button><button data-k="flute">Sáo</button><button data-k="horse">Ngựa</button><button data-k="balL" class="big">Đẩy trái</button><button data-k="balR" class="big">Đẩy phải</button></div>
+  </div>
+</div>
+
+<main id="title">
+  <h1>Gánh Qua Đèo</h1>
+  <p>Mười ngày nữa là Tết. Núi lở, sáu bản mất đường sang nhau. Bạn là Mây, có một đòn gánh và đôi chân quen dốc.</p>
+  <div id="load"><i></i><span>Đang dựng núi</span></div>
+  <div id="start" hidden><button id="bGo" class="main">Lên đường</button><button id="bNew" hidden>Chơi lại từ đầu</button><button id="bHelp">Cách chơi</button></div>
+</main>
+
+<div id="panel" hidden><div id="sheet" role="dialog" aria-modal="true"></div></div>
+<div id="fps" hidden></div>
+<div id="fade"></div>
+<noscript>Trò chơi cần JavaScript.</noscript>
+
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="module">
+// Nạp three.js thành biến toàn cục rồi nạp lần lượt các tệp của trò chơi
+import * as T3 from 'three'; import { GLTFLoader } from './vendor/loaders/GLTFLoader.js'; import { clone } from './vendor/utils/SkeletonUtils.js';
+window.THREE = Object.assign({}, T3, { GLTFLoader, SkeletonClone: clone });
+for (const f of ['util', 'data', 'terrain', 'engine', 'ground', 'flora', 'village', 'people', 'fx', 'audio', 'player', 'ui', 'main']) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = `js/${f}.js`; s.onload = ok; s.onerror = no; document.body.append(s); });
+</script>
+</body>
+</html>
