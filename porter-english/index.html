@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Porter English</title>
+<meta name="claude:search" content="Porter English is a phone app in Vietnamese for learning the English used in Death Stranding, about 15 minutes a day. Each session has spaced review, six new phrases, listening, gap filling, a short email or radio text and a task to try in the game. It also has a searchable phrase list and a notebook that explains sentences or screenshots. Moss-green hills with a porter walking a route show progress. Like Duolingo or Anki flashcards for one game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Porter English">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Saira+Semi+Condensed:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e9ece4,#12160f);--ink:light-dark(#1b211c,#e9ede2);--soft:light-dark(#525c51,#a7b19f);
+--card:light-dark(#fbfcf8,#1d2319);--line:light-dark(#c9d0c0,#36402f);
+--moss:light-dark(#4d5c1e,#b3c46a);--mossbg:light-dark(#dbe2c1,#2d371b);
+--act:light-dark(#c2390a,#ff8450);--acttx:light-dark(#fff,#1d0d05);
+--bad:light-dark(#a3231c,#ff9a8c);--badbg:light-dark(#f6d9d2,#46201a);
+--sky1:light-dark(#b9c8c9,#1a2526);--sky2:light-dark(#e6ebe2,#3a4a45);
+--m1:light-dark(#a6b5b1,#2f3f3d);--m2:light-dark(#7f908a,#25322f);--m3:light-dark(#5b6a5f,#1c2722);
+--h1:light-dark(#7c8a35,#465320);--h2:light-dark(#58661f,#2e3914);--rock:light-dark(#39413c,#0d120f);
+--suit:light-dark(#232c31,#0a0e10);--box:light-dark(#eef0ea,#cdd3c9);--water:light-dark(#d5e3e2,#4b6262)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.big{font-family:"Saira Semi Condensed","Be Vietnam Pro",system-ui,sans-serif;font-weight:600;line-height:1.12;text-wrap:balance}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:680px;margin:auto;padding:20px max(16px,env(safe-area-inset-right)) 28px max(16px,env(safe-area-inset-left))}
+main{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+main.in{padding-bottom:env(safe-area-inset-bottom)}
+.soft{color:var(--soft)}.sm{font-size:14px}
+
+.hero{position:relative;height:clamp(330px,50vh,460px);overflow:hidden;background:var(--sky1)}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero div{position:relative;max-width:680px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 16px 0}
+.hero h1{font-size:clamp(32px,8vw,46px);line-height:1.05;margin-top:4px}
+
+.go{display:block;width:100%;padding:14px 18px;border-radius:12px;background:var(--act);color:var(--acttx);font-weight:600;font-size:17px}
+.alt{display:block;width:100%;padding:12px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:500}
+.go:active,.alt:active,.opt:active{transform:scale(.985)}
+.go:disabled{opacity:.45}
+.stack{display:grid;gap:10px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0;padding-block:14px;border-block:1px solid var(--line)}
+.nums b{display:block;font:600 30px/1.1 "Saira Semi Condensed",system-ui,sans-serif}
+.plan{list-style:none;margin:14px 0 0;padding:0}
+.plan li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.ch{margin:30px 0 6px;font-size:21px}
+.les{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 0;border-bottom:1px solid var(--line)}
+.les i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:600;border:1.5px solid var(--line)}
+.les.done i{background:var(--moss);border-color:var(--moss);color:var(--bg)}
+.les.next i{background:var(--act);border-color:var(--act);color:var(--acttx)}
+.les span{flex:1}
+
+.top{position:sticky;top:0;z-index:2;background:var(--bg);padding:calc(8px + env(safe-area-inset-top)) 16px 8px;border-bottom:1px solid var(--line)}
+.top>div{max-width:680px;margin:auto;display:flex;align-items:center;gap:12px}
+.top button{padding:0 6px;margin-left:-6px;font-weight:500}
+.seg{flex:1;display:flex;gap:4px}.seg i{height:6px;flex:1;border-radius:3px;background:var(--line);overflow:hidden}
+.seg b{display:block;height:100%;background:var(--moss)}
+.clock{font-variant-numeric:tabular-nums;font-size:14px;color:var(--soft)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 18px;margin:14px 0 16px}
+.card .big{font-size:34px;overflow-wrap:anywhere}
+.sen{font-size:20px;line-height:1.5;margin-top:12px}
+mark{background:var(--mossbg);color:inherit;border-radius:5px;padding:1px 4px;font-weight:600}
+.ans{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.ans .vi{font-size:20px;font-weight:600}
+.rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rate button{border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:10px 4px;font-weight:600;line-height:1.3}
+.rate small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.opt{display:block;width:100%;text-align:left;padding:13px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card)}
+.opt.ok{border-color:var(--moss);background:var(--mossbg);font-weight:600}
+.opt.no{border-color:var(--bad);background:var(--badbg)}
+.say{display:inline-flex;align-items:center;gap:8px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);font-weight:500;font-size:15px}
+.say svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.play{width:104px;height:104px;border-radius:50%;background:var(--moss);color:var(--bg);display:grid;place-items:center;margin:10px auto}
+.play svg{width:46px;height:46px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.line{display:block;width:100%;text-align:left;padding:9px 0;font-size:18px;line-height:1.5;border-bottom:1px solid var(--line)}
+.line small{display:block;font-size:15px;color:var(--moss);margin-top:3px}
+.tip{background:var(--mossbg);border-radius:12px;padding:14px 16px;margin:16px 0}
+
+input[type=search],input[type=text],textarea{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:16px}
+textarea{min-height:96px;resize:vertical}
+label{display:block;font-weight:500;font-size:15px;margin-bottom:5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chips button{padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);font-size:15px}
+.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center;padding:11px 0;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary div{flex:1}summary b{font-weight:600}
+summary em{flex:none;font-style:normal;font-size:13px;color:var(--soft)}
+details>div{padding:0 0 16px}
+nav{position:fixed;inset:auto 0 0;z-index:3;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav div{max-width:680px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr)}
+nav button{padding:8px 4px;min-height:60px;font-size:13px;font-weight:500;color:var(--soft);display:grid;justify-items:center;gap:3px}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav [aria-current=page]{color:var(--act)}
+#toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;background:var(--ink);color:var(--bg);border-radius:12px;padding:4px 16px;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100vw - 32px);font-size:15px;min-height:44px}
+#toast button{font-weight:600;text-decoration:underline;color:inherit}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;transform:none}#toast{transform:translateX(-50%)}}
+</style>
+</head>
+<body>
+<main id="app"><div class="wrap"><h1>Porter English</h1><p>Đang mở bài học…</p></div></main>
+<nav id="nav" aria-label="Điều hướng"><div>
+<button data-a="tab" data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19l6-10 4 6 3-4 5 8z"/><path d="M17 4v5M17 4l4 1.5L17 7"/></svg>Hôm nay</button>
+<button data-a="tab" data-v="dict"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h4"/></svg>Từ điển</button>
+<button data-a="tab" data-v="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/></svg>Sổ tay</button>
+</div></nav>
+<div id="toast" role="status" hidden></div>
+<script src="lessons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
