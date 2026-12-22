@@ -1,7 +1,7 @@
 @echo off
 setlocal EnableExtensions
 title Cai dat Ganh Qua Deo HD
-set "SRC=%~dp0"
+set "SRC=%~dp0."
 set "DST=%LOCALAPPDATA%\GanhQuaDeoHD"
 set "ZIP=%TEMP%\ganh-qua-deo-electron-45.8.2.zip"
 set "URL=https://github.com/electron/electron/releases/download/v45.8.2/electron-v45.8.2-win32-x64.zip"
@@ -10,8 +10,8 @@ echo.
 echo   GANH QUA DEO HD - CAI DAT
 echo   Game se nam o: %DST%
 echo.
-if not exist "%SRC%assets\tex\g0_c.jpg" goto chuagiainen
-if not exist "%SRC%vendor\three.module.js" goto chuagiainen
+if not exist "%SRC%\assets\tex\g0_c.jpg" goto chuagiainen
+if not exist "%SRC%\vendor\three.module.js" goto chuagiainen
 
 echo [1/4] Tai khung chay ung dung Electron, khoang 160 MB...
 call :kiemtra
@@ -35,17 +35,32 @@ if exist "%DST%\resources\default_app.asar" del /q "%DST%\resources\default_app.
 echo [3/4] Chep noi dung game...
 set "APP=%DST%\resources\app"
 if not exist "%APP%\app" mkdir "%APP%\app"
-for %%F in (main.js preload.js package.json) do copy /y "%SRC%desktop\%%F" "%APP%\%%F" >nul || goto loichep
-for %%F in (index.html CREDITS.md) do copy /y "%SRC%%%F" "%APP%\app\%%F" >nul || goto loichep
-copy /y "%SRC%desktop\icon.png" "%APP%\app\icon.png" >nul || goto loichep
-copy /y "%SRC%desktop\icon.ico" "%DST%\icon.ico" >nul || goto loichep
-for %%D in (js css assets vendor) do xcopy "%SRC%%%D" "%APP%\app\%%D\" /e /i /y /q >nul || goto loichep
+copy /y "%SRC%\desktop\main.js" "%APP%\main.js" >nul
+copy /y "%SRC%\desktop\preload.js" "%APP%\preload.js" >nul
+copy /y "%SRC%\desktop\package.json" "%APP%\package.json" >nul
+copy /y "%SRC%\desktop\icon.ico" "%DST%\icon.ico" >nul
+copy /y "%SRC%\desktop\icon.png" "%APP%\app\icon.png" >nul
+copy /y "%SRC%\index.html" "%APP%\app\index.html" >nul
+copy /y "%SRC%\CREDITS.md" "%APP%\app\CREDITS.md" >nul
+if not exist "%APP%\main.js" goto loichep
+if not exist "%APP%\preload.js" goto loichep
+if not exist "%APP%\package.json" goto loichep
+if not exist "%APP%\app\index.html" goto loichep
+xcopy "%SRC%\js" "%APP%\app\js\" /e /i /y /q >nul
+if errorlevel 1 goto loichep
+xcopy "%SRC%\css" "%APP%\app\css\" /e /i /y /q >nul
+if errorlevel 1 goto loichep
+xcopy "%SRC%\vendor" "%APP%\app\vendor\" /e /i /y /q >nul
+if errorlevel 1 goto loichep
+xcopy "%SRC%\assets" "%APP%\app\assets\" /e /i /y /q >nul
+if errorlevel 1 goto loichep
 
 echo [4/4] Tao bieu tuong tren Desktop...
 powershell.exe -NoProfile -Command "$w=New-Object -ComObject WScript.Shell; foreach($d in [Environment]::GetFolderPath('Desktop'),[Environment]::GetFolderPath('Programs')){$s=$w.CreateShortcut((Join-Path $d 'Ganh Qua Deo HD.lnk'));$s.TargetPath=(Join-Path $env:DST 'GanhQuaDeoHD.exe');$s.WorkingDirectory=$env:DST;$s.IconLocation=(Join-Path $env:DST 'icon.ico');$s.Save()}"
 del /q "%ZIP%" 2>nul
 echo.
 echo   XONG! Mo game bang bieu tuong "Ganh Qua Deo HD" tren Desktop.
+echo   Neu khong thay bieu tuong, mo tep: %DST%\GanhQuaDeoHD.exe
 echo   Muon go: xoa bieu tuong do va thu muc %DST%
 echo.
 if not defined GQD_TEST start "" "%DST%\GanhQuaDeoHD.exe"
