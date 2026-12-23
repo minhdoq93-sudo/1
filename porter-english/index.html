@@ -8,23 +8,28 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Porter English">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101311" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="fonts.css">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#fff,#101311);--ink:light-dark(#161a17,#eef1ec);--soft:light-dark(#5a625c,#a3aba4);--line:light-dark(#dde2dc,#2c332e);--fill:light-dark(#f2f4f0,#1b201d);
---act:light-dark(#b8390e,#ff9166);--acttx:light-dark(#fff,#220d04);--mark:light-dark(#e1eabf,#3d4a20);
---ok:light-dark(#1b6a3b,#86d9a2);--okbg:light-dark(#dff3e4,#173621);--bad:light-dark(#b02a20,#ffa196);--badbg:light-dark(#fbe3e0,#43201c);
+--bg:#fff;--ink:#161a17;--soft:#5a625c;--line:#dde2dc;--fill:#f2f4f0;
+--act:#b8390e;--acttx:#fff;--mark:#e1eabf;
+--ok:#1b6a3b;--okbg:#dff3e4;--bad:#b02a20;--badbg:#fbe3e0;
 --vi:"Be Vietnam Pro",system-ui,sans-serif;--en:Literata,Georgia,serif;--nav:60px;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
-:root[data-g=hunter]{--act:light-dark(#1f5a41,#8fd3ae);--acttx:light-dark(#fff,#07211a);--mark:light-dark(#fae3ab,#57441a)}
-:root[data-g=ets2]{--act:light-dark(#1b4f9e,#93c0ff);--acttx:light-dark(#fff,#061529);--mark:light-dark(#ffe582,#564b12)}
+:root[data-g=hunter]{--act:#1f5a41;--acttx:#fff;--mark:#fae3ab}
+:root[data-g=ets2]{--act:#1b4f9e;--acttx:#fff;--mark:#ffe582}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--vi);overflow-x:clip;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--vi);overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:700;line-height:1.15;letter-spacing:-.015em;text-wrap:balance}
 h1{font-size:clamp(32px,8.4vw,46px);line-height:1.08}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0;min-height:44px;touch-action:manipulation}
-:focus-visible{outline:3px solid var(--act);outline-offset:3px;border-radius:8px}
+:focus-visible{outline:3px solid var(--act);outline-offset:3px}
 [hidden]{display:none!important}
 svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .en{font-family:var(--en)}.soft{color:var(--soft)}.sm{font-size:14px}
@@ -51,9 +56,9 @@ mark{background:linear-gradient(var(--mark),var(--mark)) 0 88%/100% 46% no-repea
 .rain{position:absolute;inset:-520px -120px 0 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='520'%3E%3Cg stroke='%23fff' stroke-opacity='.42' stroke-width='1.1'%3E%3Cpath d='M20 20l-5 22M88 74l-5 22M52 150l-4 18M112 212l-5 22M28 266l-5 22M74 330l-4 18M104 402l-5 22M40 452l-5 22'/%3E%3C/g%3E%3C/svg%3E");animation:rain 3.2s linear infinite;pointer-events:none}
 @keyframes rain{to{transform:translate3d(-120px,520px,0)}}
 
-.sc-ds{--skyink:light-dark(#1a211d,#eef1ec);--sky1:light-dark(#b4c4c6,#111a1c);--sky2:light-dark(#edf0e9,#40524e);--sun:light-dark(#fff,#8fa7a4);--snow:light-dark(#f7f9f7,#7c908e);--m1:light-dark(#a9b8b6,#33443f);--m2:light-dark(#84968f,#293935);--m3:light-dark(#647566,#202c27);--h1:light-dark(#7d8b30,#4a5a22);--h2:light-dark(#414e14,#1b230d);--rim:light-dark(#b5c05a,#74863a);--rock:light-dark(#343b38,#0c100e);--rocklit:light-dark(#7d8a83,#33403b);--suit:light-dark(#20282c,#06090a);--water:light-dark(#dfeae9,#5a716f);--lamp:light-dark(#e0561f,#ff8a55);--star:light-dark(transparent,#dfe8e4)}
-.sc-hunter{--skyink:light-dark(#2a2013,#f6ecd8);--sky1:light-dark(#f1b368,#141c2b);--sky2:light-dark(#fce9c8,#8a6650);--sun:light-dark(#fff6dd,#ffd9a0);--m1:light-dark(#d9b98c,#4c4a50);--m2:light-dark(#8f9a7c,#303d40);--m3:light-dark(#3f6152,#17282a);--h1:light-dark(#a1892f,#5a4f22);--h2:light-dark(#463f12,#1c1b0c);--rim:light-dark(#dcbc55,#9b8437);--suit:light-dark(#33241a,#080a0a);--water:light-dark(#f7ddb3,#7a6459);--lamp:light-dark(#d8481a,#ff7f48);--star:light-dark(transparent,#f3ead8)}
-.sc-ets2{--skyink:light-dark(#10222f,#eef3fa);--sky1:light-dark(#79b5dc,#0e1426);--sky2:light-dark(#ecf6f8,#5b6486);--sun:light-dark(#fffbe6,#c9d3f2);--snow:light-dark(#fff,#8f9bbd);--cloud:light-dark(#fff,#3a4461);--m1:light-dark(#9db9cb,#323e5b);--m2:light-dark(#8db79a,#26374a);--m3:light-dark(#78a764,#22343a);--h1:light-dark(#6d9848,#273a2f);--h2:light-dark(#33521f,#121c15);--rim:light-dark(#b0cf6c,#4d6b4a);--field:light-dark(#efd34f,#5f5a34);--roof:light-dark(#bb4a2c,#6b382c);--tar:light-dark(#454b50,#1b2025);--rail:light-dark(#c9d0d2,#5d666e);--blade:light-dark(#fff,#aeb7cf);--glass:light-dark(#22323c,#9dc0d6);--lamp:light-dark(#d23c1c,#ff7447);--star:light-dark(transparent,#e6ecfa)}
+.sc-ds{--skyink:#1a211d;--sky1:#b4c4c6;--sky2:#edf0e9;--sun:#fff;--snow:#f7f9f7;--m1:#a9b8b6;--m2:#84968f;--m3:#647566;--h1:#7d8b30;--h2:#414e14;--rim:#b5c05a;--rock:#343b38;--rocklit:#7d8a83;--suit:#20282c;--water:#dfeae9;--lamp:#e0561f;--star:transparent}
+.sc-hunter{--skyink:#2a2013;--sky1:#f1b368;--sky2:#fce9c8;--sun:#fff6dd;--m1:#d9b98c;--m2:#8f9a7c;--m3:#3f6152;--h1:#a1892f;--h2:#463f12;--rim:#dcbc55;--suit:#33241a;--water:#f7ddb3;--lamp:#d8481a;--star:transparent}
+.sc-ets2{--skyink:#10222f;--sky1:#79b5dc;--sky2:#ecf6f8;--sun:#fffbe6;--snow:#fff;--cloud:#fff;--m1:#9db9cb;--m2:#8db79a;--m3:#78a764;--h1:#6d9848;--h2:#33521f;--rim:#b0cf6c;--field:#efd34f;--roof:#bb4a2c;--tar:#454b50;--rail:#c9d0d2;--blade:#fff;--glass:#22323c;--lamp:#d23c1c;--star:transparent}
 
 nav{position:fixed;inset:auto 0 0;z-index:3;background:var(--bg);padding-bottom:var(--sb)}
 nav div{max-width:480px;height:var(--nav);margin:auto;display:grid;grid-template-columns:repeat(3,1fr)}
@@ -78,6 +83,8 @@ summary{list-style:none;cursor:pointer;padding:12px 0;min-height:48px}summary::-
 summary .en{font-size:19px;font-weight:600;display:block;line-height:1.3}
 .more{padding:0 0 18px;display:grid;gap:10px}.more .en{font-size:18px;line-height:1.5}
 .acts{display:flex;gap:18px;align-items:center}
+.how{list-style:none;margin:8px 0 26px;padding:0;display:grid;gap:22px}.how li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;font-size:18px;line-height:1.45}.how i{width:44px;height:44px;border-radius:14px;background:var(--fill);color:var(--act);display:grid;place-items:center}
+a.go{display:grid;place-items:center;text-decoration:none}a.link{display:inline-flex;align-items:center;text-decoration:none}
 .form{display:grid;gap:10px;padding-bottom:20px}label{display:block;font-weight:500;font-size:15px;margin-bottom:5px}
 
 .ses{min-height:100vh;min-height:100dvh;max-width:600px;margin:auto;display:flex;flex-direction:column;padding:0 max(22px,env(safe-area-inset-right)) 0 max(22px,env(safe-area-inset-left))}
@@ -114,6 +121,22 @@ summary .en{font-size:19px;font-weight:600;display:block;line-height:1.3}
 @media(min-width:900px){.pt h1{font-size:60px}.poster .games{gap:28px}}
 @media(max-height:560px){.pt>p{margin-top:8px}.pt h1{font-size:30px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Nền tối: hai bản giống nhau, một theo máy, một theo nút chọn của Claude. Không dùng light-dark() vì iOS dưới 17.5 không hiểu */
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]){--bg:#101311;--ink:#eef1ec;--soft:#a3aba4;--line:#2c332e;--fill:#1b201d;--act:#ff9166;--acttx:#220d04;--mark:#3d4a20;--ok:#86d9a2;--okbg:#173621;--bad:#ffa196;--badbg:#43201c}
+  :root:not([data-theme=light])[data-g=hunter]{--act:#8fd3ae;--acttx:#07211a;--mark:#57441a}
+  :root:not([data-theme=light])[data-g=ets2]{--act:#93c0ff;--acttx:#061529;--mark:#564b12}
+  :root:not([data-theme=light]) .sc-ds{--skyink:#eef1ec;--sky1:#111a1c;--sky2:#40524e;--sun:#8fa7a4;--snow:#7c908e;--m1:#33443f;--m2:#293935;--m3:#202c27;--h1:#4a5a22;--h2:#1b230d;--rim:#74863a;--rock:#0c100e;--rocklit:#33403b;--suit:#06090a;--water:#5a716f;--lamp:#ff8a55;--star:#dfe8e4}
+  :root:not([data-theme=light]) .sc-hunter{--skyink:#f6ecd8;--sky1:#141c2b;--sky2:#8a6650;--sun:#ffd9a0;--m1:#4c4a50;--m2:#303d40;--m3:#17282a;--h1:#5a4f22;--h2:#1c1b0c;--rim:#9b8437;--suit:#080a0a;--water:#7a6459;--lamp:#ff7f48;--star:#f3ead8}
+  :root:not([data-theme=light]) .sc-ets2{--skyink:#eef3fa;--sky1:#0e1426;--sky2:#5b6486;--sun:#c9d3f2;--snow:#8f9bbd;--cloud:#3a4461;--m1:#323e5b;--m2:#26374a;--m3:#22343a;--h1:#273a2f;--h2:#121c15;--rim:#4d6b4a;--field:#5f5a34;--roof:#6b382c;--tar:#1b2025;--rail:#5d666e;--blade:#aeb7cf;--glass:#9dc0d6;--lamp:#ff7447;--star:#e6ecfa}
+}
+:root[data-theme=dark]{--bg:#101311;--ink:#eef1ec;--soft:#a3aba4;--line:#2c332e;--fill:#1b201d;--act:#ff9166;--acttx:#220d04;--mark:#3d4a20;--ok:#86d9a2;--okbg:#173621;--bad:#ffa196;--badbg:#43201c}
+:root[data-theme=dark][data-g=hunter]{--act:#8fd3ae;--acttx:#07211a;--mark:#57441a}
+:root[data-theme=dark][data-g=ets2]{--act:#93c0ff;--acttx:#061529;--mark:#564b12}
+:root[data-theme=dark] .sc-ds{--skyink:#eef1ec;--sky1:#111a1c;--sky2:#40524e;--sun:#8fa7a4;--snow:#7c908e;--m1:#33443f;--m2:#293935;--m3:#202c27;--h1:#4a5a22;--h2:#1b230d;--rim:#74863a;--rock:#0c100e;--rocklit:#33403b;--suit:#06090a;--water:#5a716f;--lamp:#ff8a55;--star:#dfe8e4}
+:root[data-theme=dark] .sc-hunter{--skyink:#f6ecd8;--sky1:#141c2b;--sky2:#8a6650;--sun:#ffd9a0;--m1:#4c4a50;--m2:#303d40;--m3:#17282a;--h1:#5a4f22;--h2:#1c1b0c;--rim:#9b8437;--suit:#080a0a;--water:#7a6459;--lamp:#ff7f48;--star:#f3ead8}
+:root[data-theme=dark] .sc-ets2{--skyink:#eef3fa;--sky1:#0e1426;--sky2:#5b6486;--sun:#c9d3f2;--snow:#8f9bbd;--cloud:#3a4461;--m1:#323e5b;--m2:#26374a;--m3:#22343a;--h1:#273a2f;--h2:#121c15;--rim:#4d6b4a;--field:#5f5a34;--roof:#6b382c;--tar:#1b2025;--rail:#5d666e;--blade:#aeb7cf;--glass:#9dc0d6;--lamp:#ff7447;--star:#e6ecfa}
 </style>
 </head>
 <body>
