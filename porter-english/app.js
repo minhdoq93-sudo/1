@@ -14,6 +14,7 @@ const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { cons
 const load = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 const store = (k, v) => { try { v ? localStorage.setItem(k, JSON.stringify(v)) : localStorage.removeItem(k); } catch {} };
 const still = matchMedia("(prefers-reduced-motion: reduce)");
+const FX = typeof SFX === "undefined" ? null : SFX, sfx = (name, k, wait) => { if (O.sfx) FX?.play(name, k, wait); };   // thiếu tệp sfx.js thì app vẫn chạy, chỉ không có tiếng
 
 // ---- Tiến độ: gộp được từ nhiều thiết bị, bản ghi mới hơn thắng ----
 const blank = () => ({ cards: {}, mine: {}, days: {}, done: {} });
@@ -28,7 +29,7 @@ function merge(a, b) {
   return r;
 }
 const canon = v => v && typeof v === "object" ? "{" + Object.keys(v).sort().map(k => k + ":" + canon(v[k])) + "}" : JSON.stringify(v);
-let P = merge(load(KEY), null), S = load(SKEY), tab = "home", G = GAMES[load(GKEY)] ? load(GKEY) : "ds", O = Object.assign({ slow: false }, load(OKEY));
+let P = merge(load(KEY), null), S = load(SKEY), tab = "home", G = GAMES[load(GKEY)] ? load(GKEY) : "ds", O = Object.assign({ slow: false, sfx: true }, load(OKEY));
 if (S?.day !== day() || S.v !== 2) { S = null; store(SKEY); }
 let open = false, last = null;                    // open: đang ở trong buổi học; last: kết quả buổi vừa xong
 let ref = null, remote = null, sync = "wait", busy = false;
@@ -136,7 +137,7 @@ async function saveAll() {
     await Promise.all([job(), job(), job()]);
   } catch {}
 }
-function begin(l, steps) { S = { v: 2, day: day(), l, g: G, steps, si: 0, i: 0, sec: 0, ok: 0, all: 0 }; warm(steps); prep(); open = true; keep(); render(true); }
+function begin(l, steps) { S = { v: 2, day: day(), l, g: G, steps, si: 0, i: 0, sec: 0, ok: 0, all: 0 }; sfx("page"); warm(steps); prep(); open = true; keep(); render(true); }
 function start(l) { if (l != null) setGame(LES[l].g); begin(l, buildSteps(l)); }
 const review = () => { const q = due().slice(0, 30); q.length ? begin(null, [{ k: "review", q }]) : toast("Chưa có cụm nào đến hạn."); };
 const keep = () => store(SKEY, S);
@@ -149,9 +150,11 @@ function prep() {
   if (st.k === "read" && id >= 0) S.opts = shuffle([0, 1, 2]);
   S.tr = S.tr || {};
 }
-function advance() {
+function advance(rated) {                         // rated: vừa phát tiếng chấm mức nhớ, tiếng sau lùi lại một nhịp
   if (++S.i >= step().q.length) { S.i = 0; S.si++; S.tr = null; }
-  if (S.si >= S.steps.length) return finish();
+  const end = S.si >= S.steps.length, name = end ? "done" : S.i ? !rated && "tick" : "drop";
+  if (name) sfx(name, 0, rated ? .22 : 0);
+  if (end) return finish();
   prep(); keep(); render(true);
 }
 const again = id => { const q = step().q; if (q.filter(x => x === id).length < 2) q.push(id); };   // sai thì gặp lại một lần cuối bước
@@ -272,7 +275,7 @@ function settings() {
   const pc = deskState === "available" ? ln("pc", "Cài lên máy tính", "Mở Voquest trong cửa sổ riêng", { act: `data-a="desk" data-v="request"` }) : deskState === "installed" ? ln("pc", "Mở cửa sổ riêng", "Voquest đã có trên máy tính này", { act: `data-a="desk" data-v="open"` }) : "";
   const ios = WEB && IOS ? (INSTALLED ? (load(NKEY)?.old ? ln("phone", "Đổi sang biểu tượng mới", "Dành cho bản đã cài với tên Porter English", { act: goTo("swap") }) : "") : ln("phone", "Cài ra màn hình chính", "Học được khi mất mạng", { act: goTo("install") })) : "";
   return `<div class="page slim">${back("home", "Hôm nay", "s")}<div class="title"><h1>Cài đặt</h1></div>
-<section class="set"><h2>Học tập</h2><div class="group">${ln("speed", "Tốc độ đọc", "", { right: `<span class="seg" role="group" aria-label="Tốc độ đọc"><button data-a="rateof" data-v="" aria-pressed="${!O.slow}">Thường</button><button data-a="rateof" data-v="1" aria-pressed="${!!O.slow}">Chậm</button></span>` })}${matchMedia("(pointer:fine)").matches ? ln("keys", "Phím tắt", "Học nhanh hơn trên máy tính", { act: goTo("keys") }) : ""}</div></section>
+<section class="set"><h2>Học tập</h2><div class="group">${ln("speed", "Tốc độ đọc", "", { right: `<span class="seg" role="group" aria-label="Tốc độ đọc"><button data-a="rateof" data-v="" aria-pressed="${!O.slow}">Thường</button><button data-a="rateof" data-v="1" aria-pressed="${!!O.slow}">Chậm</button></span>` })}${ln("sfx", "Âm thanh khi học", `Gõ gỗ, lật giấy, kalimba${IOS ? ". Không kêu khi máy để im lặng" : ""}`, { act: `data-a="sfx" role="switch" aria-checked="${O.sfx}"`, right: `<span class="sw"></span>` })}${matchMedia("(pointer:fine)").matches ? ln("keys", "Phím tắt", "Học nhanh hơn trên máy tính", { act: goTo("keys") }) : ""}</div></section>
 <section class="set"><h2>Tiến độ</h2><div class="group">${ln("cloud", "Nơi lưu", SYNC[sync], { cls: "state" })}${WEB ? ln("down2", "Học khi mất mạng", offlineText(), { id: "offline" }) : ""}${ln("swap", "Chuyển tiến độ", "Gộp tiến độ giữa iPhone và PC", { act: goTo("move") })}</div></section>
 <section class="set"><h2>Ứng dụng</h2><div class="group">${pc}${ios}${ln("info", "Giới thiệu", `Voquest ${BRAND.version}`, { act: goTo("about") })}</div></section></div>`;
 }
@@ -428,20 +431,23 @@ const ACT = {
   tab: d => { tab = d.v; render(true); },
   open: d => { setGame(d.v); tab = "route"; render(true); },
   start: d => start(d.l || null), review,
-  resume: () => { setGame(S.g); open = true; render(true); },
-  exit: () => { addSec(); save(); keep(); open = false; tab = "home"; render(true); },
+  resume: () => { sfx("page"); setGame(S.g); open = true; render(true); },
+  exit: () => { sfx("tick"); addSec(); save(); keep(); open = false; tab = "home"; render(true); },
   say: d => speak(d.t),
-  show: () => { S.shown = true; keep(); render(); },
-  text: () => { S.text = true; render(); },
-  tr: d => { S.tr[d.i] = !S.tr[d.i]; keep(); render(); },
-  peek: () => { S.peek = !S.peek; },
-  rate: d => { const id = step().q[S.i], r = +d.r; grade(id, r); S.all++; if (r) S.ok++; else again(id); advance(); },
+  show: () => { sfx("page"); S.shown = true; keep(); render(); },
+  text: () => { sfx("tick"); S.text = true; render(); },
+  tr: d => { sfx("tick"); S.tr[d.i] = !S.tr[d.i]; keep(); render(); },
+  peek: () => { sfx("tick"); S.peek = !S.peek; },
+  rate: d => { const id = step().q[S.i], r = +d.r; sfx(["low", "mid", "note"][r]); grade(id, r); S.all++; if (r) S.ok++; else again(id); advance(true); },
   pick: d => { if (S.pick != null) return; const rd = step().k === "read", id = step().q[S.i]; S.pick = rd ? +d.v : d.v; S.all++;
-    if (S.pick === (rd ? 0 : id)) S.ok++; else if (!rd) { grade(id, 0); again(id); } keep(); render(); },
+    const good = S.pick === (rd ? 0 : id); S.run = good ? (S.run || 0) + 1 : 0;   // run: đúng liên tiếp mấy câu, nốt kalimba leo dần theo
+    sfx("tap", S.opts.indexOf(S.pick)); sfx(good ? "right" : "wrong", good ? Math.min(S.run - 1, 5) : 0, .11);
+    if (good) S.ok++; else if (!rd) { grade(id, 0); again(id); } keep(); render(); },
   next: () => advance(),
   game: d => { setGame(d.v); render(); },
   filt: d => { filt = d.v; query = ""; render(); },
   rateof: d => { O.slow = !!d.v; said = ""; store(OKEY, O); render(); },
+  sfx: () => { O.sfx = !O.sfx; store(OKEY, O); $("[data-a=sfx]").setAttribute("aria-checked", O.sfx); if (O.sfx) { sfx("tap", 1); sfx("right", 0, .11); } else FX?.stop(); },   // bật lên thì cho nghe thử luôn
   skip: () => { skipInstall = true; tab = "home"; render(true); },
   gotit: () => { renamed = false; store(NKEY, { ...load(NKEY), ok: 1 }); render(); },
   desk: d => { desk.install[d.v]().then(s => { if (d.v === "request" && s === "installed") deskState = s; if (tab === "settings") render(); }, () => toast("Claude chưa cho cài lúc này. Thử lại sau nhé.")); },
@@ -493,6 +499,8 @@ let renamed = !load(NKEY)?.ok && !moved;
 
 render();
 window.VOQUEST = BRAND.version;                   // index.html xem cờ này để biết app đã mở được
+addEventListener("pointerdown", () => { if (open && O.sfx) FX?.wake(); }, { passive: true, capture: true });
+if (O.sfx) setTimeout(() => FX?.warm(), 1200);
 
 if (!WEB) document.head.insertAdjacentHTML("beforeend", '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">');   // dự phòng khi khung Claude không nạp phông trong thư mục
 if (WEB) {

@@ -18,6 +18,7 @@ Tiến độ chuyển qua lại trong Cài đặt, mục Chuyển tiến độ.
 | `lessons*.js`, `examples.js` | Bài học, câu ví dụ, phiên âm |
 | `brand.js` | Tên, biểu tượng app, bộ biểu tượng giao diện |
 | `scene.js` | Tranh nền từng game |
+| `sfx.js` | Âm thanh nhẹ kiểu ASMR khi học: gõ gỗ, kalimba, lật giấy, giọt nước. App tự tính ra, không có tệp âm thanh |
 | `app.js` | Dữ liệu, buổi học và mọi màn hình |
 | `sw.js`, `manifest.webmanifest`, `icons/`, `audio/` | Chỉ dùng cho bản web |
 

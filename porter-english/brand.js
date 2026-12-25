@@ -8,7 +8,7 @@ const BRAND = (() => {
   // Ô biểu tượng đầy đủ. r: bo góc (0 cho iPhone vì máy tự bo), scale: thu ký hiệu lại khi hệ máy cắt viền
   let seq = 0;                                   // mỗi ô một mã màu riêng: ô đang ẩn không cho ô khác mượn màu
   const tile = (r = 22.5, scale = 1, size = "") => { const u = "vq" + ++seq; return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" ${size && `width="${size}" height="${size}"`} aria-hidden="true"><defs><linearGradient id="${u}a" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2d353d"/><stop offset="1" stop-color="#0f1316"/></linearGradient><linearGradient id="${u}b" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e6eaec"/></linearGradient><linearGradient id="${u}c" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff7d4e"/><stop offset="1" stop-color="#f04f1c"/></linearGradient></defs><rect width="100" height="100" rx="${r}" fill="url(#${u}a)"/>${r ? `<rect x=".6" y=".6" width="98.8" height="98.8" rx="${r - .6}" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="1.2"/>` : ""}<g transform="translate(50 50) scale(${scale}) translate(-50 -50)">${mark(`url(#${u}b)`, `url(#${u}c)`)}</g></svg>`; };
-  return { name: "Voquest", version: "3.0", tagline: "Tiếng Anh từ chính game bạn chơi", mark, tile, lockup: () => `<span class="lockup">${tile()}<b>Voquest</b></span>` };
+  return { name: "Voquest", version: "3.1", tagline: "Tiếng Anh từ chính game bạn chơi", mark, tile, lockup: () => `<span class="lockup">${tile()}<b>Voquest</b></span>` };
 })();
 
 // Biểu tượng giao diện: Lucide 1.96, giấy phép ISC
@@ -51,6 +51,7 @@ const ICON = {
   out: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
   down2: '<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/>',
   done: '<circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/>',
+  sfx: '<path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/>',
   speed: '<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
   swap: '<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>',
   tip: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
