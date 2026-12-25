@@ -1,5 +1,6 @@
 // Tranh nền từng game. Nhân vật đi dọc đường mòn theo số buổi đã học.
-// SCENE.svg(game, done, total) trả về SVG; SCENE.place(svg, done, bottom) đặt nhân vật và khung nhìn.
+// SCENE.svg(game, done, total) trả về cảnh rộng; SCENE.place(svg, done, bottom) đặt nhân vật và khung nhìn.
+// SCENE.thumb(game, rộng) trả về ảnh nhỏ đứng yên, cắt quanh nhân vật.
 const SCENE = (() => {
   const L = -400, R = 1200, f = n => n.toFixed(1);
   const rnd = s => () => (s = s * 16807 % 2147483647) / 2147483647;
@@ -34,8 +35,8 @@ ${rock(112, 356, 1)}${rock(356, 312, .8)}${rock(640, 276, 1.1)}${rock(-90, 372, 
 <g transform="rotate(8 -10 -40)"><path d="M-25-42h22v17h-22zM-24-61h20v17h-20zM-26-80h22v17h-22zM-22-95h16v13h-16z" fill="#eef0ea"/><path d="M-9-42h6v17h-6zM-9-61h5v17h-5zM-9-80h5v17h-5zM-10-95h4v13h-4z" fill="#a9b2ad"/><path d="M-25-35h22v3h-22zM-24-54h20v3h-20zM-26-73h22v3h-22z" fill="var(--lamp)"/></g>
 <path d="M8-44l12 12 6-3" fill="none" stroke="var(--suit)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>` },
   hunter: { who: "Người thợ săn", trail: TRAIL,
-    sky: `<circle r="170" fill="url(#glow)"/><circle r="34" fill="var(--sun)"/><path d="M-104 34q7-7 13 0q6-7 13 0M-74 14q5-5 10 0q5-5 10 0M-124 10q4-4 8 0q4-4 8 0" fill="none" stroke="var(--m3)" stroke-width="2" stroke-linecap="round" opacity=".7"/>`,
-    back: `<path d="${roll(150, 24, 170, .6)}" fill="var(--m1)"/>${mist(150, 90)}<path d="${wood(5, x => 214 + 8 * Math.sin(x / 90), 34)}" fill="var(--m2)"/>${mist(196, 60, .75)}
+    sky: `<circle r="170" fill="url(#glow)"/><circle r="34" fill="var(--sun)"/>`,
+    back: `<path d="${roll(150, 24, 170, .6)}" fill="var(--m1)"/><g data-side transform="translate(330)"><path d="M0 146q7-7 13 0q6-7 13 0M34 130q5-5 10 0q5-5 10 0M-14 128q4-4 8 0q4-4 8 0" fill="none" stroke="var(--m3)" stroke-width="2" stroke-linecap="round" opacity=".75"/></g>${mist(150, 90)}<path d="${wood(5, x => 214 + 8 * Math.sin(x / 90), 34)}" fill="var(--m2)"/>${mist(196, 60, .75)}
 <path d="M${L} 240h1600v700H${L}z" fill="var(--water)"/><path d="M120 252h120M180 262h170M60 270h90M420 256h110" stroke="var(--sun)" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>
 <path d="${wood(19, x => 262 + (x < 300 ? Math.max(0, 60 - x) * .06 : 0), 74, x => x < 176 || x > 452)}" fill="var(--m3)"/><path d="M${L} 254L-100 254 210 258C170 264 150 263 40 268S-240 280 ${L} 282zM420 262C470 252 560 246 700 246H1200V420H600C540 300 480 274 420 262z" fill="var(--m3)"/>${hill}
 ${[[40, 332], [90, 320], [176, 306], [262, 284], [330, 272], [404, 276], [500, 268], [560, 254], [650, 224], [724, 202], [-60, 350], [-20, 344]].map(([x, y], i) => tuft(x, y + 4, 1.1 + i % 3 * .25)).join("")}`,
@@ -45,7 +46,7 @@ ${[[40, 332], [90, 320], [176, 306], [262, 284], [330, 272], [404, 276], [500, 2
   ets2: { who: "Xe tải", trail: ROAD,
     sky: `<circle r="150" fill="url(#glow)"/><g fill="var(--cloud)"><path d="M-70 6c-12 0-16-14-4-18 2-16 24-20 32-8 10-8 26 0 24 12 12 0 14 14 2 14z"/><path d="M-196 44c-9 0-12-10-3-13 1-12 18-15 24-6 7-6 19 0 18 9 9 0 10 10 2 10z" opacity=".8"/></g>`,
     back: `<path d="${ridge(29, 122, 44, 10)}" fill="url(#peak)"/>${mist(120, 110)}<path d="${roll(188, 12, 130, 1)}" fill="var(--m2)"/>
-<g stroke="var(--blade)" stroke-width="3" stroke-linecap="round" fill="none"><path d="M150 200v-66m0 0l-3-26m3 26l24 10m-24-10l-20 17M210 196v-54m0 0l12-19m-12 19l11 19m-11-19h-22M560 192v-70m0 0l22-13m-22 13l1 26m-1-26l-23-11M-190 200v-60m0 0l20-14m-20 14l3 24m-3-24l-22-9"/></g>
+<g data-side transform="translate(520)" stroke="var(--blade)" stroke-width="3" stroke-linecap="round" fill="none"><path d="M0 202v-62m0 0l-3-24m3 24l22 10m-22-10l-19 15M56 200v-46m0 0l10-17m-10 17l10 17m-10-17h-19M118 198v-66m0 0l21-12m-21 12l1 25m-1-25l-22-11"/></g>
 <path d="${roll(212, 7, 160, 2.4)}" fill="var(--m3)"/><path d="M-60 232C60 208 160 212 250 212L330 262H-120zM430 208C520 200 600 200 690 196L830 252H470zM-330 232c60-10 120-10 180-8l40 40h-260z" fill="var(--field)"/>
 <path d="M-60 232C60 208 160 212 250 212M-76 240C60 216 170 220 264 220M-92 249C50 226 180 230 284 230M430 208C520 200 600 200 690 196M438 218C530 209 620 210 722 206" fill="none" stroke="var(--rim)" stroke-width="1.2" opacity=".5"/>
 <g><path d="M330 218h16v16h-16zM352 214h20v20h-20zM398 216h18v18h-18z" fill="#f1efe8"/><path d="M326 218l12-11 12 11zM348 214l14-12 14 12zM394 216l13-11 13 11zM378 200l6-26 6 26z" fill="var(--roof)"/><path d="M379 200h10v34h-10z" fill="#f1efe8"/></g>
@@ -58,15 +59,22 @@ ${[232, 612, -170].map((x, i) => `<g transform="translate(${x} ${[258, 246, 270]
 <path d="M22-12v-42c0-5 3-7 7-7h13c5 0 8 3 9 8l4 22v19z" fill="var(--lamp)"/><path d="M34-50h9c3 0 4 2 5 5l3 12H34z" fill="var(--glass)"/><path d="M20-58l9-9h10l3 6H24z" fill="var(--lamp)"/><path d="M50-20h6v6h-6z" fill="#ffe9a8"/><path d="M24-14h32v6H24z" fill="#23282c"/>
 ${[-54, -38, -22, 28, 47].map(x => `<circle cx="${x}" cy="-6" r="7.5" fill="#15191b"/><circle cx="${x}" cy="-6" r="3" fill="#9aa3a5"/>`).join("")}` },
   };
-  const stars = (() => { const r = rnd(7); return Array.from({ length: 90 }, () => `<circle cx="${f(L + r() * 1600)}" cy="${f(-760 + r() * 860)}" r="${f(.6 + r() * .9)}"/>`).join(""); })();
+  const stars = (() => { const r = rnd(7); return Array.from({ length: 34 }, () => `<circle cx="${f(r() * 620)}" cy="${f(r() * 230)}" r="${f(.6 + r() * .9)}"/>`).join(""); })();
   const grad = (id, stops, y1, y2) => `<linearGradient id="${id}" x1="0" x2="0" ${y1 == null ? 'y1="0" y2="1"' : `gradientUnits="userSpaceOnUse" y1="${y1}" y2="${y2}"`}>${stops.map(([o, c, a]) => `<stop offset="${o}" stop-color="${c}"${a != null ? ` stop-opacity="${a}"` : ""}/>`).join("")}</linearGradient>`;
 
-  const svg = (g, done, total) => { const c = G[g]; return `<svg data-g="${g}" data-n="${total}" preserveAspectRatio="none" role="img" aria-label="${c.who} trên đường, đã đi ${done} trên ${total} chặng">
+  // Nhiều cảnh có thể nằm chung một trang, có cảnh đang ẩn, nên mỗi cảnh cần mã màu riêng
+  let seq = 0;
+  const own = s => { const uid = ++seq; return s.replace(/(url\(#|id=")([a-z]+)/g, `$1$2-${uid}`); };
+  const body = () => `
 <defs>${grad("sky", [[0, "var(--sky1)"], [1, "var(--sky2)"]], -420, 190)}${grad("peak", [[0, "var(--snow)"], [.42, "var(--m1)"]], 62, 250)}${grad("mist", [[0, "var(--sky2)", 0], [1, "var(--sky2)", 1]])}${grad("hill", [[0, "var(--h1)"], [1, "var(--h2)"]], 200, 420)}
 <radialGradient id="glow"><stop stop-color="var(--sun)" stop-opacity=".9"/><stop offset="1" stop-color="var(--sun)" stop-opacity="0"/></radialGradient>
 <mask id="fade" maskUnits="userSpaceOnUse" x="-140" y="-130" width="280" height="150"><rect x="-140" y="-130" width="280" height="150" fill="url(#ends)"/></mask>${grad("ends", [[0, "#000"], [1, "#fff"]], -118, -40)}</defs>
-<rect x="${L}" y="-1600" width="1600" height="2000" fill="url(#sky)"/><g fill="var(--star)">${stars}</g><g data-far>${c.sky}</g>${c.back}
-<path data-trail d="${c.trail}" fill="none"/><g data-dots></g><g data-mate>${c.mate || ""}</g><g data-man><ellipse cy="1" rx="${g === "ets2" ? 68 : 20}" ry="3.5" fill="#000" opacity=".28"/>${c.man}</g>${c.front || ""}</svg>`; };
+<rect x="${L}" y="-1600" width="1600" height="2000" fill="url(#sky)"/><g data-stars fill="var(--star)" transform="translate(230 -40)">${stars}</g>`;
+  const man = g => `<ellipse cy="1" rx="${g === "ets2" ? 68 : 20}" ry="3.5" fill="#000" opacity=".28"/>${G[g].man}`;
+  const svg = (g, done, total) => { const c = G[g]; return own(`<svg data-g="${g}" data-n="${total}" preserveAspectRatio="none" role="img" aria-label="${c.who} trên đường, đã đi ${done} trên ${total} chặng">${body()}<g data-far>${c.sky}</g>${c.back}
+<path data-trail d="${c.trail}" fill="none"/><g data-dots></g><g data-mate>${c.mate || ""}</g><g data-man>${man(g)}</g>${c.front || ""}</svg>`); };
+  const CUT = { ds: [230, 276, "163 163 132 132", "120 158 320 150"], hunter: [230, 276, "166 178 118 118", "130 150 320 150"], ets2: [420, 290, "336 176 164 164", "260 158 320 150"] };
+  const thumb = (g, wide) => { const [x, y, sq, wd] = CUT[g], box = wide ? wd : sq; return own(`<svg class="sc-${g}" viewBox="${box}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${body()}${G[g].back}<g transform="translate(${x} ${y})">${man(g)}</g>${G[g].front || ""}</svg>`); };
 
   // bottom: chiều cao (px) phần nút ở đáy, để đường mòn luôn nằm ngay phía trên
   function place(el, done, bottom) {
@@ -79,7 +87,10 @@ ${[-54, -38, -22, 28, 47].map(x => `<circle cx="${x}" cy="-6" r="7.5" fill="#151
     const w = Math.max(390, Math.min(1080, 250 + cw * .5)), k = w / cw, h = ch * k;
     const x = Math.max(L + 10, Math.min(R - 10 - w, p.x - w * .38)), y = p.y - (ch - bottom - (truck ? 74 : 48)) * k;
     el.setAttribute("viewBox", `${f(x)} ${f(y)} ${f(w)} ${f(h)}`);
-    q("far").setAttribute("transform", `translate(${f(x + w * (cw < 640 ? .86 : .76))} ${f(Math.min(92, y + h * (cw < 640 ? .39 : .28)))})`);
+    q("stars").setAttribute("transform", `translate(${f(x + w * .55)} ${f(y)})`);   // sao chỉ ở nửa phải: nằm cạnh chữ dễ nhìn nhầm thành dấu
+    q("side")?.setAttribute("transform", `translate(${f(x + w * .64)})`);
+    const z = Math.max(.55, Math.min(1, h / 480));   // thẻ thấp thì thu nhỏ mặt trời, cầu vồng cho khỏi bị cắt
+    q("far").setAttribute("transform", `translate(${f(x + w * (cw < 640 ? .84 : .74))} ${f(Math.min({ ds: 92, hunter: 128, ets2: 84 }[el.dataset.g], y + h * .38))}) scale(${f(z * 10) / 10})`);
   }
-  return { svg, place };
+  return { svg, place, thumb };
 })();
